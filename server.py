@@ -369,7 +369,7 @@ class RotopacsHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     init_db()
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), RotopacsHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), RotopacsHandler)
     print("============================================================")
     print(" Krishna Foams Pvt. Ltd (Rotopacs) — Server & SQLite DB")
     print(f" Database : {DB_PATH}")
