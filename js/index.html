@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishna Foams Pvt. Ltd (Rotopacs) — Architectural EPE Foam Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="scroll-track"><div class="scroll-fill" id="scrollFill"></div></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" data-nav="home" aria-label="Krishna Foams Home">
+        <span class="brand-mark">K</span>
+        <span class="brand-text">
+          <strong>Krishna Foams Pvt. Ltd</strong>
+          <span>Rotopacs · Chennai</span>
+        </span>
+      </button>
+
+      <nav class="nav-links" id="desktopNav" aria-label="Primary Navigation">
+        <span class="nav-slider" id="navSlider" aria-hidden="true"></span>
+        <button type="button" class="nav-btn active" data-nav="home">Home</button>
+        <button type="button" class="nav-btn" data-nav="products">Products</button>
+        <button type="button" class="nav-btn" data-nav="why-us">Why Us</button>
+        <button type="button" class="nav-btn" data-nav="gallery">Gallery</button>
+        <button type="button" class="nav-btn" data-nav="contact">Contact</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="tray-pill" id="openTrayBtn">
+          <span>RFQ Tray</span>
+          <span class="tray-badge" id="trayCount">00</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-links">
+        <button type="button" class="nav-btn active" data-nav="home">Home</button>
+        <button type="button" class="nav-btn" data-nav="products">Products (11 Lines)</button>
+        <button type="button" class="nav-btn" data-nav="why-us">Why Us & Engineering</button>
+        <button type="button" class="nav-btn" data-nav="gallery">Gallery Lookbook</button>
+        <button type="button" class="nav-btn" data-nav="contact">Contact & RFQ</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="page-view active visible">
+      <div class="hero-section arch-grid">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-meta-row hero-anim d1">
+                <span class="status-chip"><span class="status-dot"></span>AMBATTUR PLANT · EST. 2013</span>
+                <span class="status-chip">DIRECT B2B MANUFACTURER</span>
+              </div>
+              <h1 class="display-title hero-h1 hero-anim d2">
+                Closed-Cell Precision, <em>Extruded</em> at Industrial Scale.
+              </h1>
+              <p class="hero-lead hero-anim d3">
+                Krishna Foams Pvt. Ltd (Rotopacs) manufactures virgin EPE foam sheets, 100 mm laminated planks, custom CNC fitments, profiles, and air bubble packaging directly from our Chennai facility for 350+ B2B partners across India.
+              </p>
+              <div class="hero-cta-row hero-anim d4">
+                <button type="button" class="btn btn-primary" data-nav="products">Explore 11 Product Lines</button>
+                <button type="button" class="btn btn-copper" data-nav="contact">Request Factory Quote</button>
+                <a href="https://wa.me/916369656715" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Direct</a>
+              </div>
+              <div class="hero-specs-inline">
+                <div class="hero-spec-item">
+                  <span>Density Range</span>
+                  <strong>18 – 70 kg/m³</strong>
+                </div>
+                <div class="hero-spec-item">
+                  <span>Thickness Cap</span>
+                  <strong>0.5 – 100 mm</strong>
+                </div>
+                <div class="hero-spec-item">
+                  <span>CNC Tolerance</span>
+                  <strong>± 0.5 mm</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Specimen Showcase -->
+            <div class="specimen-card hero-anim d5" id="heroSpecimenCard">
+              <div class="specimen-progress-track"><div class="specimen-progress-bar" id="specProgBar"></div></div>
+              <div class="specimen-top">
+                <span id="specSku">SPECIMEN KF-02 · EPE FOAM</span>
+                <span id="specTemp">-40°C TO +70°C</span>
+              </div>
+              <div class="specimen-stage fade-swap" id="specStage">
+                <img id="specImg" src="" alt="Featured EPE Foam Specimen">
+                <span class="specimen-overlay-tag" id="specBadge">25 to 70 kg/m³ · 10–100 mm</span>
+              </div>
+              <div class="specimen-info">
+                <div>
+                  <h3 id="specTitle">Foam Planks</h3>
+                  <p id="specShort">Heavy-duty laminated blocks for structural industrial packing.</p>
+                </div>
+                <button type="button" class="btn btn-copper btn-sm" id="specInspectBtn">Inspect →</button>
+              </div>
+              <div class="specimen-tabs" id="specimenTabs">
+                <button type="button" class="specimen-tab active" data-spec-idx="1">Planks</button>
+                <button type="button" class="specimen-tab" data-spec-idx="9">Fitments</button>
+                <button type="button" class="specimen-tab" data-spec-idx="5">Profiles</button>
+                <button type="button" class="specimen-tab" data-spec-idx="7">Bubble</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continuous Restrained Marquee -->
+      <div class="marquee-wrap" aria-label="Product Capabilities">
+        <div class="marquee-track">
+          <span class="marquee-item">EPE Foam Sheets <span class="marquee-sep"></span></span>
+          <span class="marquee-item">100 mm Laminated Planks <span class="marquee-sep"></span></span>
+          <span class="marquee-item">CNC Cavity Fitments <span class="marquee-sep"></span></span>
+          <span class="marquee-item">Anti-Static Pink Rolls <span class="marquee-sep"></span></span>
+          <span class="marquee-item">U &amp; L Edge Profiles <span class="marquee-sep"></span></span>
+          <span class="marquee-item">Air Bubble Rolls &amp; Pouches <span class="marquee-sep"></span></span>
+          <span class="marquee-item">Same-Day Chennai Dispatch <span class="marquee-sep"></span></span>
+          <span class="marquee-item">EPE Foam Sheets <span class="marquee-sep"></span></span>
+          <span class="marquee-item">100 mm Laminated Planks <span class="marquee-sep"></span></span>
+          <span class="marquee-item">CNC Cavity Fitments <span class="marquee-sep"></span></span>
+          <span class="marquee-item">Anti-Static Pink Rolls <span class="marquee-sep"></span></span>
+          <span class="marquee-item">U &amp; L Edge Profiles <span class="marquee-sep"></span></span>
+          <span class="marquee-item">Air Bubble Rolls &amp; Pouches <span class="marquee-sep"></span></span>
+          <span class="marquee-item">Same-Day Chennai Dispatch <span class="marquee-sep"></span></span>
+        </div>
+      </div>
+
+      <!-- Counting Stats Strip -->
+      <div class="stats-band" id="statsBand">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-cell">
+              <div class="stat-val"><span class="count-num" data-target="12">12</span>+</div>
+              <div class="stat-label">Years Direct Extrusion (Since 2013)</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-val"><span class="count-num" data-target="350">350</span>+</div>
+              <div class="stat-label">B2B Industrial Partners Pan-India</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-val"><span class="count-num" data-target="100">100</span> mm</div>
+              <div class="stat-label">Maximum Laminated Plank Thickness</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-val">±0.5 mm</div>
+              <div class="stat-label">CNC Cavity &amp; Die-Cut Tolerance</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 4-Sector Application Matrix -->
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Sector Applications</span>
+              <h2 class="section-title">Engineered Protection by Industry</h2>
+            </div>
+            <p class="section-sub">Select your operating sector to inspect the exact density range, geometry, and recommended Rotopacs product lines.</p>
+          </div>
+
+          <div class="sector-layout">
+            <div class="sector-list" id="sectorList">
+              <button type="button" class="sector-btn active" data-sector="0">
+                <div>
+                  <span class="s-num">01 // ELECTRONICS</span>
+                  <strong>Electronics &amp; Precision Instruments</strong>
+                </div>
+                <span class="s-tag">CNC Cavity</span>
+              </button>
+              <button type="button" class="sector-btn" data-sector="1">
+                <div>
+                  <span class="s-num">02 // INDUSTRIAL</span>
+                  <strong>Heavy Machinery &amp; Industrial Parts</strong>
+                </div>
+                <span class="s-tag">30–70 kg/m³</span>
+              </button>
+              <button type="button" class="sector-btn" data-sector="2">
+                <div>
+                  <span class="s-num">03 // ARCHITECTURAL</span>
+                  <strong>Glass, Panels &amp; Furniture Edges</strong>
+                </div>
+                <span class="s-tag">U &amp; L Profiles</span>
+              </button>
+              <button type="button" class="sector-btn" data-sector="3">
+                <div>
+                  <span class="s-num">04 // LOGISTICS</span>
+                  <strong>E-Commerce &amp; Courier Fulfillment</strong>
+                </div>
+                <span class="s-tag">Ready Pouches</span>
+              </button>
+            </div>
+
+            <div class="sector-detail-panel fade-swap" id="sectorPanel">
+              <div>
+                <span class="eyebrow" id="secEyebrow">SECTOR 01 · ANTI-STATIC &amp; CNC</span>
+                <h3 id="secTitle">Electronics &amp; Precision Instruments</h3>
+                <p id="secDesc">Custom-routed anti-static pink and charcoal EPE inserts keep PCBs, sensors, and diagnostic instruments immobilized against electrostatic discharge and transit shock.</p>
+                <div class="sector-metrics">
+                  <div class="sector-metric">
+                    <small>Recommended Density</small>
+                    <strong id="secDensity">25 – 70 kg/m³</strong>
+                  </div>
+                  <div class="sector-metric">
+                    <small>Key Geometry</small>
+                    <strong id="secGeo">CNC Cavity &amp; Die-Cut</strong>
+                  </div>
+                </div>
+                <div style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;color:var(--ink-muted);margin-bottom:8px">Recommended Lines (Click to Inspect):</div>
+                <div class="sector-rec-pills" id="secRecs"></div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" class="btn btn-primary btn-sm" id="secQuoteBtn">Request Sector Quote</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nav="products">Browse Full Catalog</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Factory Floor Proof (Home) -->
+      <div class="section section-paper">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Direct Manufacturer · Ambattur, Chennai</span>
+              <h2 class="section-title">Inside Our Production Floor</h2>
+            </div>
+            <p class="section-sub">Real machinery and ready-to-ship warehouse stock from our Chennai plant—no middlemen, consistent extrusion quality.</p>
+          </div>
+          <div class="plant-grid">
+            <article class="plant-card" data-open-plant-lb="0">
+              <div class="plant-media">
+                <img src="images/plant-extrusion.jpg" alt="In-house EPE foam extrusion line at Krishna Foams Ambattur">
+                <span class="plant-tag">01 · EXTRUSION</span>
+              </div>
+              <div class="plant-body">
+                <h3>Continuous EPE Extrusion Line</h3>
+                <p>Virgin polyethylene granules extruded in-house into uniform closed-cell foam.</p>
+              </div>
+            </article>
+            <article class="plant-card" data-open-plant-lb="1">
+              <div class="plant-media">
+                <img src="images/plant-bubble-winding.jpg" alt="Air bubble film winding machine at Krishna Foams">
+                <span class="plant-tag">02 · AIR BUBBLE</span>
+              </div>
+              <div class="plant-body">
+                <h3>Air Bubble Film Winding Line</h3>
+                <p>Precision multi-layer bubble rolls wound to custom widths and GSM specs.</p>
+              </div>
+            </article>
+            <article class="plant-card" data-open-plant-lb="2">
+              <div class="plant-media">
+                <img src="images/plant-warehouse-rolls.jpg" alt="Bulk EPE foam roll inventory at Rotopacs warehouse">
+                <span class="plant-tag">03 · WAREHOUSE</span>
+              </div>
+              <div class="plant-body">
+                <h3>Ready-to-Ship Bulk Inventory</h3>
+                <p>High-volume EPE roll stock ready for same-day Chennai and pan-India dispatch.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive EPE Foam Weight & Spec Calculator -->
+      <div class="section section-dark">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Engineering Utility</span>
+              <h2 class="section-title" style="color:var(--stone)">EPE Sheet &amp; Plank Weight Specifier</h2>
+            </div>
+            <p class="section-sub">Estimate exact sheet volume, unit weight, and total dispatch weight before sending your factory RFQ.</p>
+          </div>
+
+          <div class="specifier-box">
+            <div class="calc-grid">
+              <div class="calc-field">
+                <label for="calcThick">Thickness (mm) <strong id="calcThickVal">25 mm</strong></label>
+                <input type="range" id="calcThick" min="1" max="100" value="25">
+              </div>
+              <div class="calc-field">
+                <label for="calcDens">Density (kg/m³) <strong id="calcDensVal">28 kg/m³</strong></label>
+                <input type="range" id="calcDens" min="18" max="70" value="28">
+              </div>
+              <div class="calc-field">
+                <label for="calcLen">Length (mm)</label>
+                <input type="number" id="calcLen" min="50" max="5000" value="1000">
+              </div>
+              <div class="calc-field">
+                <label for="calcWid">Width (mm)</label>
+                <input type="number" id="calcWid" min="50" max="3000" value="1000">
+              </div>
+              <div class="calc-field" style="grid-column: 1 / -1;">
+                <label for="calcQty">Batch Quantity (Pieces)</label>
+                <input type="number" id="calcQty" min="1" max="100000" value="100">
+              </div>
+            </div>
+
+            <div class="calc-output">
+              <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-light-muted);text-transform:uppercase;margin-bottom:8px">Calculated Dispatch Spec</div>
+              <div class="calc-out-row">
+                <span>Single Piece Volume</span>
+                <strong id="outVol">0.0250 m³</strong>
+              </div>
+              <div class="calc-out-row">
+                <span>Unit Weight</span>
+                <strong id="outUnitWt">0.70 kg</strong>
+              </div>
+              <div class="calc-out-row">
+                <span>Total Batch Weight</span>
+                <strong id="outTotalWt">70.00 kg</strong>
+              </div>
+              <div class="calc-tier-badge" id="outTier">Popular Medium Tier (23–28 kg/m³)</div>
+              <button type="button" class="btn btn-copper" style="width:100%" id="sendCalcToRfqBtn">Send This Spec to RFQ Form →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRODUCTS ==================== -->
+    <section id="view-products" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Material Catalog</span>
+              <h2 class="section-title">11 Direct-Extruded Packaging Lines</h2>
+            </div>
+            <p class="section-sub">Click any product to open its dedicated Product Detail page with Soft/Medium/Firm density selectors, full specs, and instant WhatsApp RFQ.</p>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="filter-pills" id="catalogFilters">
+              <button type="button" class="filter-pill active" data-filter="all">All Lines (11)</button>
+              <button type="button" class="filter-pill" data-filter="foam">EPE Foam (7)</button>
+              <button type="button" class="filter-pill" data-filter="bubble">Air Bubble (2)</button>
+              <button type="button" class="filter-pill" data-filter="fabrication">CNC &amp; Fitments (2)</button>
+            </div>
+            <div class="search-wrap">
+              <input type="search" id="catalogSearch" class="search-input" placeholder="Search sheets, planks, anti-static, U-profile...">
+            </div>
+          </div>
+
+          <div class="products-grid" id="productsGrid"></div>
+          <div id="catalogEmpty" style="display:none;text-align:center;padding:56px 20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);margin-top:20px;">
+            <p style="margin:0 0 12px;color:var(--ink-muted)">No packaging lines match your search query.</p>
+            <button type="button" class="btn btn-outline btn-sm" id="resetSearchBtn">Reset Filter</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2B: DEDICATED PRODUCT DETAIL PAGE ==================== -->
+    <section id="view-detail" class="page-view">
+      <div class="container">
+        <div class="detail-breadcrumb">
+          <button type="button" class="btn btn-outline btn-sm" data-nav="products">← Back to All 11 Products</button>
+          <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted)" id="detailBreadcrumbSku">SKU KF-01 · EPE FOAM</span>
+        </div>
+
+        <div class="detail-grid">
+          <div>
+            <div class="detail-photo-frame">
+              <div class="detail-photo-stage">
+                <img id="detailImg" src="" alt="Product Photo">
+              </div>
+              <div class="detail-photo-meta">
+                <span id="detailCatMeta">CATEGORY: EPE FOAM</span>
+                <span id="detailTempMeta">TEMP: -40°C TO +70°C</span>
+              </div>
+            </div>
+
+                        <!-- Instant WhatsApp & Email RFQ Form on Product Detail Page -->
+            <div class="instant-rfq-card">
+              <h4>Instant Factory Quote (WhatsApp / Email)</h4>
+              <p id="detailInstantSub">Pre-filled with your selected product &amp; density grade for rapid Chennai plant dispatch.</p>
+              <div class="mini-form-grid">
+                <input type="text" id="miniName" class="mini-input" placeholder="Your Name *">
+                <input type="text" id="miniQty" class="mini-input" placeholder="Est. Quantity / Dimensions *">
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" class="btn btn-wa btn-sm" id="miniWaBtn" style="flex:1">Send via WhatsApp</button>
+                <button type="button" class="btn btn-copper btn-sm" id="miniEmailBtn" style="flex:1">Send via Email ↗</button>
+                <button type="button" class="btn btn-outline-light btn-sm" id="detailFullFormBtn">Full RFQ Form</button>
+              </div>
+              <div class="mini-wa-ready" id="miniWaReady"></div>
+            </div>
+          </div>
+
+          <div>
+            <span class="eyebrow" id="detailEyebrow">KF-01 · DIRECT EXTRUSION</span>
+            <h1 class="section-title" id="detailName" style="margin-bottom:10px">Foam Sheets</h1>
+            <p id="detailDesc" style="color:var(--ink-muted);margin:0 0 18px;font-size:1rem"></p>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+              <button type="button" class="btn btn-copper btn-sm" id="detailTrayBtn">+ Add to RFQ Tray</button>
+              <button type="button" class="btn btn-outline btn-sm" id="detailCopySpecBtn">Copy Tech Spec</button>
+            </div>
+
+            <!-- Soft / Medium / Firm Density Grade Selector -->
+            <div class="grade-box">
+              <span class="grade-label" id="gradeLabel">Select Density Grade &amp; Feel</span>
+              <div class="grade-pills" id="gradePills">
+                <button type="button" class="grade-pill" data-grade="soft">
+                  <strong>Soft</strong>
+                  <small>18 – 22 kg/m³</small>
+                </button>
+                <button type="button" class="grade-pill active" data-grade="medium">
+                  <strong>Medium</strong>
+                  <small>23 – 28 kg/m³</small>
+                </button>
+                <button type="button" class="grade-pill" data-grade="firm">
+                  <strong>Firm</strong>
+                  <small>30 – 70 kg/m³</small>
+                </button>
+              </div>
+              <p class="grade-note" id="gradeNote">
+                <strong>Popular Medium (23–28 kg/m³):</strong> Balanced cushioning and resilience for electronics, appliances, glassware, and general industrial cartons (2–80 mm).
+              </p>
+            </div>
+
+            <table class="spec-table">
+              <tbody id="detailSpecRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Related Products -->
+        <div style="padding-bottom:72px">
+          <div class="section-head" style="margin-bottom:24px">
+            <div>
+              <span class="eyebrow">Complementary Lines</span>
+              <h2 class="section-title" style="font-size:1.85rem">Related Packaging Products</h2>
+            </div>
+          </div>
+          <div class="products-grid" id="relatedGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: WHY US ==================== -->
+    <section id="view-why-us" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Manufacturing Workflow</span>
+              <h2 class="section-title">5-Stage In-House Production Line</h2>
+            </div>
+            <p class="section-sub">From virgin polyethylene granules to CNC-routed cavities, every stage runs under one roof in Ambattur, Chennai.</p>
+          </div>
+
+          <div class="process-grid">
+            <article class="process-card">
+              <div class="process-step">STAGE 01</div>
+              <h3>Raw Extrusion</h3>
+              <p>Virgin polyethylene granules extruded into uniform closed-cell EPE foam with tight cellular consistency.</p>
+            </article>
+            <article class="process-card">
+              <div class="process-step">STAGE 02</div>
+              <h3>Sheets &amp; Planks</h3>
+              <p>Continuous sheets from 0.5 mm and thermally laminated structural planks up to 100 mm thick.</p>
+            </article>
+            <article class="process-card">
+              <div class="process-step">STAGE 03</div>
+              <h3>Profiles &amp; Tubes</h3>
+              <p>Dedicated dies extrude U-channels, L-angles, corner guards, hollow pipe sleeves, and cylindrical rods.</p>
+            </article>
+            <article class="process-card">
+              <div class="process-step">STAGE 04</div>
+              <h3>CNC Fabrication</h3>
+              <p>Precision routing, die-cutting, and bonding to ±0.5 mm directly from your physical part sample or CAD drawing.</p>
+            </article>
+            <article class="process-card">
+              <div class="process-step">STAGE 05</div>
+              <h3>Dispatch &amp; Scale</h3>
+              <p>Same-day local dispatch across Chennai industrial estates and 2–4 day pan-India B2B freight fulfillment.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Factory Floor Gallery on Why Us -->
+      <div class="section section-paper">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Ambattur Facility · Real Plant Photography</span>
+              <h2 class="section-title">Extrusion, Winding &amp; Bulk Dispatch</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-nav="gallery">View Full Lookbook →</button>
+          </div>
+          <div class="plant-grid">
+            <article class="plant-card" data-open-plant-lb="0">
+              <div class="plant-media">
+                <img src="images/plant-extrusion.jpg" alt="In-house EPE foam extrusion line at Krishna Foams">
+                <span class="plant-tag">STAGE 01 · EXTRUSION</span>
+              </div>
+              <div class="plant-body">
+                <h3>In-House EPE Extruder</h3>
+                <p>Direct sheet &amp; roll extrusion running continuously on our Ambattur floor.</p>
+              </div>
+            </article>
+            <article class="plant-card" data-open-plant-lb="1">
+              <div class="plant-media">
+                <img src="images/plant-bubble-winding.jpg" alt="Air bubble film winding unit at Krishna Foams">
+                <span class="plant-tag">STAGE 02 · WINDING</span>
+              </div>
+              <div class="plant-body">
+                <h3>Air Bubble Film Unit</h3>
+                <p>Sealed 6, 10 &amp; 20 mm air bubble rolls wound for industrial and e-commerce packing.</p>
+              </div>
+            </article>
+            <article class="plant-card" data-open-plant-lb="2">
+              <div class="plant-media">
+                <img src="images/plant-warehouse-rolls.jpg" alt="Stacked EPE foam rolls ready for dispatch">
+                <span class="plant-tag">STAGE 05 · DISPATCH</span>
+              </div>
+              <div class="plant-body">
+                <h3>High-Volume Roll Storage</h3>
+                <p>Buffer stock maintained for rapid B2B replenishment across Tamil Nadu &amp; India.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Density Tiers -->
+      <div class="section section-dark">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Material Specification</span>
+              <h2 class="section-title" style="color:var(--stone)">Three Engineered Density Tiers</h2>
+            </div>
+            <p class="section-sub">Select the exact density class for your product weight, drop height, and surface sensitivity.</p>
+          </div>
+
+          <div class="tiers-grid">
+            <div class="tier-card">
+              <span class="tier-badge">Tier 01 · Soft</span>
+              <h3>Low Density</h3>
+              <div class="tier-density">18 – 22 kg/m³</div>
+              <div class="density-bar-bg"><div class="density-bar-fill" data-bar-width="32%" style="width:0%"></div></div>
+              <p>Ultra-light, supple closed-cell protection tailored for polished furniture, painted panels, cosmetic bottles, and scratch-free interleaving.</p>
+              <div class="tier-meta">Thickness Range: 1 – 50 mm</div>
+            </div>
+
+            <div class="tier-card featured">
+              <span class="tier-badge">Tier 02 · Most Popular</span>
+              <h3>Medium Density</h3>
+              <div class="tier-density">23 – 28 kg/m³</div>
+              <div class="density-bar-bg"><div class="density-bar-fill" data-bar-width="62%" style="width:0%"></div></div>
+              <p>The versatile B2B workhorse delivering clean shock absorption and spring-back for electronics, appliances, ceramicware, and export cartons.</p>
+              <div class="tier-meta">Thickness Range: 2 – 80 mm</div>
+            </div>
+
+            <div class="tier-card">
+              <span class="tier-badge">Tier 03 · Structural</span>
+              <h3>High Structural</h3>
+              <div class="tier-density">30 – 70 kg/m³</div>
+              <div class="density-bar-bg"><div class="density-bar-fill" data-bar-width="96%" style="width:0%"></div></div>
+              <p>Heavy-duty load-bearing laminated planks and CNC cavities engineered to carry precision instruments, glass assemblies, and industrial machinery.</p>
+              <div class="tier-meta">Thickness Range: 5 – 100 mm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical FAQs -->
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Technical Knowledge</span>
+              <h2 class="section-title">Frequently Asked Engineering Questions</h2>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary><span><span class="faq-num">01</span>What is EPE foam?</span><span class="faq-plus">+</span></summary>
+              <div class="faq-body">EPE (Expanded Polyethylene) foam is a lightweight, flexible, closed-cell foam made from polyethylene, widely used for industrial packaging, impact cushioning, and thermal insulation.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span><span class="faq-num">02</span>Why use EPE foam despite environmental concerns?</span><span class="faq-plus">+</span></summary>
+              <div class="faq-body">EPE is extremely light, lowering transport fuel usage. Preventing breakage eliminates the far greater waste of ruined goods and replacements. It is CFC-free, reusable across many trips, and recyclable as polyethylene.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span><span class="faq-num">03</span>How strong is EPE foam?</span><span class="faq-plus">+</span></summary>
+              <div class="faq-body">EPE absorbs shock by compressing and springing back cleanly. Lower densities (18–22 kg/m³) protect polished finishes, while 30–70 kg/m³ heavy planks carry machinery, glass, and instruments.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span><span class="faq-num">04</span>Is EPE foam recyclable?</span><span class="faq-plus">+</span></summary>
+              <div class="faq-body">Yes. Clean offcuts and used EPE can be reprocessed by plastic recyclers into new polyethylene products. Reusing fitments across multiple shipments is always the best first step.</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: GALLERY ==================== -->
+    <section id="view-gallery" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Material Lookbook</span>
+              <h2 class="section-title">Plant Output &amp; Specimen Gallery</h2>
+            </div>
+            <p class="section-sub">Inspect real production photography across our sheets, planks, profiles, bubble wrap, and CNC-fabricated fitments.</p>
+          </div>
+
+          <div class="filter-pills" id="galleryFilters" style="margin-bottom:24px">
+            <button type="button" class="filter-pill active" data-gfilter="all">All Photos (14)</button>
+            <button type="button" class="filter-pill" data-gfilter="plant">Factory Floor (3)</button>
+            <button type="button" class="filter-pill" data-gfilter="foam">EPE Foam (7)</button>
+            <button type="button" class="filter-pill" data-gfilter="bubble">Air Bubble (2)</button>
+            <button type="button" class="filter-pill" data-gfilter="fabrication">CNC Fabrication (2)</button>
+          </div>
+
+          <div class="lookbook-grid" id="lookbookGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: CONTACT & RFQ ==================== -->
+    <section id="view-contact" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Direct Plant Dispatch</span>
+              <h2 class="section-title">Request Factory Pricing &amp; Samples</h2>
+            </div>
+            <p class="section-sub">Connect directly with Krishna Foams Pvt. Ltd (Rotopacs) in Ambattur, Chennai for bulk orders, CAD fitment quotes, or same-day dispatches.</p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card">
+              <span class="eyebrow" style="color:#F4B99B">13.1143° N, 80.1548° E</span>
+              <h3 style="font-family:var(--font-display);font-size:1.65rem;font-weight:500;margin:10px 0 4px">Chennai Manufacturing Plant</h3>
+              <p style="color:var(--ink-light-muted);font-size:0.9rem;margin:0">Walk-in sample assessments &amp; B2B dispatch desk.</p>
+
+              <div class="contact-info-list">
+                <div class="contact-row">
+                  <small>Registered Plant &amp; Office Address</small>
+                  <p>No.495, 28, Madras Thiruvallur High Rd, Krishnapuram Extension, Shobha Nagar, West Krishnapuram, Ambattur, Avadi, Tamil Nadu 600053</p>
+                </div>
+                <div class="contact-row">
+                  <small>Phone &amp; WhatsApp Desk</small>
+                  <a href="tel:+916369656715">+91 63696 56715</a>
+                </div>
+                <div class="contact-row">
+                  <small>Official RFQ Email</small>
+                  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=leonexintern504@gmail.com" target="_blank" rel="noopener">leonexintern504@gmail.com</a>
+                </div>
+                <div class="contact-row">
+                  <small>Operating Hours</small>
+                  <p>Mon – Sat · 9:00 AM – 7:00 PM</p>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <a href="https://wa.me/916369656715" target="_blank" rel="noopener" class="btn btn-wa btn-sm">Chat on WhatsApp</a>
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=leonexintern504@gmail.com&amp;su=Factory%20Enquiry%20-%20Krishna%20Foams%20(Rotopacs)" target="_blank" rel="noopener" class="btn btn-copper btn-sm">Send via Email ↗</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Krishna+Foams+Pvt.+Ltd+Rotopacs+No.495+28+Madras+Thiruvallur+High+Rd+Krishnapuram+Extension+Shobha+Nagar+West+Krishnapuram+Ambattur+Avadi+Tamil+Nadu+600053" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Open Google Maps ↗</a>
+              </div>
+
+              <a class="map-visual-card" href="https://www.google.com/maps/search/?api=1&query=Krishna+Foams+Pvt.+Ltd+Rotopacs+No.495+28+Madras+Thiruvallur+High+Rd+Krishnapuram+Extension+Shobha+Nagar+West+Krishnapuram+Ambattur+Avadi+Tamil+Nadu+600053" target="_blank" rel="noopener" aria-label="Open Krishna Foams Pvt. Ltd Ambattur Location in Google Maps">
+                <img src="images/location-map-ambattur.png" alt="Architectural location map of Krishna Foams Pvt. Ltd (Rotopacs) in Ambattur, Avadi, Chennai">
+                <div class="map-overlay-bar">
+                  <div>
+                    <small>13.1143° N, 80.1548° E · CHENNAI</small>
+                    <strong>Madras Thiruvallur High Rd, Ambattur</strong>
+                  </div>
+                  <span class="map-overlay-cta">Directions ↗</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="rfq-form-card">
+              <h3 style="font-family:var(--font-display);font-size:1.55rem;font-weight:500;margin:0 0 6px">B2B Request for Quotation (RFQ)</h3>
+              <p style="color:var(--ink-muted);font-size:0.9rem;margin:0 0 22px">Fill in your dimensions, density, or bundled tray items to generate an instant WhatsApp or Email factory enquiry.</p>
+
+              <form id="rfqForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="fName">Full Name *</label>
+                    <input type="text" id="fName" name="fullName" class="form-control" required placeholder="e.g., Arjun Sundaram">
+                  </div>
+                  <div class="form-group">
+                    <label for="fCompany">Company / Factory Name</label>
+                    <input type="text" id="fCompany" name="company" class="form-control" placeholder="e.g., Precision Works Pvt. Ltd">
+                  </div>
+                  <div class="form-group">
+                    <label for="fMobile">Mobile / WhatsApp *</label>
+                    <input type="tel" id="fMobile" name="mobile" class="form-control" required placeholder="+91 98XXX XXXXX">
+                  </div>
+                  <div class="form-group">
+                    <label for="fEmail">Email Address *</label>
+                    <input type="email" id="fEmail" name="email" class="form-control" required placeholder="procurement@company.com">
+                  </div>
+                  <div class="form-group">
+                    <label for="fProduct">Primary Product Line *</label>
+                    <select id="fProduct" name="product" class="form-control" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="fGrade">Preferred Density Tier</label>
+                    <select id="fGrade" name="grade" class="form-control">
+                      <option value="Medium (23–28 kg/m³)">Medium (23–28 kg/m³) — Popular</option>
+                      <option value="Soft (18–22 kg/m³)">Soft (18–22 kg/m³)</option>
+                      <option value="Firm / Structural (30–70 kg/m³)">Firm / Structural (30–70 kg/m³)</option>
+                      <option value="Custom / Advise Me">Custom / Advise Me</option>
+                    </select>
+                  </div>
+                  <div class="form-group full">
+                    <label for="fQty">Estimated Order Quantity *</label>
+                    <input type="text" id="fQty" name="quantity" class="form-control" required placeholder="e.g., 500 sheets / 20 rolls / 1,000 pouches">
+                  </div>
+                  <div class="form-group full">
+                    <label for="fMessage">Dimensions, Thickness &amp; Packaging Specifications *</label>
+                    <textarea id="fMessage" name="message" class="form-control" required placeholder="Include L × W × Thickness (mm), colour (White, Black, Anti-static Pink), or CAD cavity needs..."></textarea>
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+                  <button type="submit" class="btn btn-primary">Prepare Factory RFQ</button>
+                  <button type="button" class="btn btn-outline" id="clearFormBtn">Clear Form</button>
+                </div>
+
+                <div id="rfqFeedback" class="form-feedback"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span class="brand-mark" style="background:var(--stone);color:var(--obsidian)">K</span>
+            <div>
+              <strong style="display:block;font-size:1rem">Krishna Foams Pvt. Ltd</strong>
+              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-light-muted)">ROTOPACS · EST. 2013</span>
+            </div>
+          </div>
+          <p style="font-size:0.86rem;color:var(--ink-light-muted);max-width:340px;margin:0">
+            Direct EPE foam extrusion, heavy-duty lamination, and ±0.5 mm CNC fabrication from Ambattur, Avadi, Chennai.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <div class="footer-links">
+            <button type="button" class="footer-link" data-nav="home">Home</button>
+            <button type="button" class="footer-link" data-nav="products">Products (11 Lines)</button>
+            <button type="button" class="footer-link" data-nav="why-us">Why Us &amp; Process</button>
+            <button type="button" class="footer-link" data-nav="gallery">Gallery Lookbook</button>
+            <button type="button" class="footer-link" data-nav="contact">Contact &amp; RFQ</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Top Lines</h4>
+          <div class="footer-links">
+            <button type="button" class="footer-link" data-open-product="0">Foam Sheets</button>
+            <button type="button" class="footer-link" data-open-product="1">Foam Planks</button>
+            <button type="button" class="footer-link" data-open-product="5">Foam Profiles</button>
+            <button type="button" class="footer-link" data-open-product="7">Air Bubble Roll</button>
+            <button type="button" class="footer-link" data-open-product="9">Foam Fitments</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Direct Desk</h4>
+          <div class="footer-links">
+            <a href="tel:+916369656715" class="footer-link">+91 63696 56715</a>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=leonexintern504@gmail.com" target="_blank" rel="noopener" class="footer-link">leonexintern504@gmail.com</a>
+            <span style="font-size:0.82rem;color:var(--ink-light-muted)">Mon – Sat · 9:00 AM – 7:00 PM</span>
+            <span style="font-size:0.82rem;color:var(--ink-light-muted)">Ambattur, Avadi, Chennai 600053</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Krishna Foams Pvt. Ltd (Rotopacs). All rights reserved.</span>
+        <span style="font-family:var(--font-mono)">13.1143° N, 80.1548° E · CHENNAI, INDIA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RFQ TRAY SLIDE-OVER DRAWER -->
+  <div class="overlay-backdrop" id="trayBackdrop" role="dialog" aria-modal="true" aria-label="RFQ Tray">
+    <div class="tray-drawer">
+      <div class="tray-head">
+        <h3>Bundled RFQ Tray</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="closeTrayBtn">Close ✕</button>
+      </div>
+      <div class="tray-body" id="trayBody"></div>
+      <div class="tray-foot">
+        <button type="button" class="btn btn-copper" id="trayProceedBtn" style="width:100%">Proceed to Bundled RFQ →</button>
+        <button type="button" class="btn btn-outline btn-sm" id="trayClearBtn" style="width:100%">Clear Tray</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX -->
+  <div class="lightbox-backdrop" id="lightboxBackdrop" role="dialog" aria-modal="true" aria-label="Specimen Lightbox">
+    <div class="lightbox-card">
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="" alt="Specimen preview">
+      </div>
+      <div class="lightbox-meta">
+        <div>
+          <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--copper)" id="lbSku">KF-01</span>
+          <h3 style="font-family:var(--font-display);font-size:1.35rem;margin:2px 0 4px" id="lbTitle">Foam Sheets</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-muted)" id="lbShort"></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary btn-sm" id="lbDetailBtn">Open Product Page →</button>
+          <button type="button" class="btn btn-outline btn-sm" id="closeLightboxBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
