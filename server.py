@@ -24,7 +24,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_DIR = os.path.join(BASE_DIR, "database")
 DB_PATH = os.path.join(DB_DIR, "rotopacs.db")
 SCHEMA_PATH = os.path.join(DB_DIR, "schema.sql")
-PORT = int(os.environ.get("PORT", "8000"))
+PORT = int(os.environ.get("PORT", int(os.environ.get("PORT", "8000"))))
 
 SEED_PRODUCTS = [
     ("KF-01", "Foam Sheets", "foam", "images/product-epe-sheet.jpg",
