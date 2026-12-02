@@ -136,6 +136,31 @@
     } catch (e) {}
   }
 
+  // SQLite Backend API helpers (gracefully ignored if opened as static file)
+  async function saveRfqToDb(payload) {
+    try {
+      const res = await fetch("/api/rfq", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function logEstimateToDb(payload) {
+    try {
+      fetch("/api/estimates", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
   // Toast helper
   let toastTimer = null;
   function showToast(msg) {
@@ -670,6 +695,14 @@
     const w = document.getElementById("calcWid").value;
     const q = document.getElementById("calcQty").value;
     const totalWt = document.getElementById("outTotalWt").textContent;
+    const unitWt = parseFloat(document.getElementById("outUnitWt").textContent) || 0;
+    const totalWtNum = parseFloat(totalWt) || 0;
+    const tier = document.getElementById("outTier").textContent || "Medium";
+    logEstimateToDb({
+      length_mm: Number(l), width_mm: Number(w), thickness_mm: Number(t),
+      density_kg_m3: Number(d), quantity: Number(q),
+      unit_weight_kg: unitWt, total_weight_kg: totalWtNum, density_tier: tier
+    });
     const prod = Number(t) >= 15 ? "Foam Planks" : "Foam Sheets";
     navigateTo("contact", {
       product: prod,
@@ -752,6 +785,14 @@ Quantity / Specs: ${qty}`;
     `;
     ready.classList.add("show");
     document.getElementById("miniCopyBtn").addEventListener("click", () => copyText(msg));
+    saveRfqToDb({
+      source: "product_instant",
+      fullName: name,
+      product: p.name,
+      grade: g.label,
+      quantity: qty,
+      message: `Instant product quote for ${p.name} (${g.label})`
+    });
     return { waUrl, gmailUrl };
   }
 
@@ -810,7 +851,7 @@ Quantity / Specs: ${qty}`;
   // Main Contact RFQ Form
   const rfqForm = document.getElementById("rfqForm");
   const rfqFeedback = document.getElementById("rfqFeedback");
-  rfqForm.addEventListener("submit", e => {
+  rfqForm.addEventListener("submit", async e => {
     e.preventDefault();
     const fd = new FormData(rfqForm);
     const fullName = (fd.get("fullName") || "").trim();
@@ -828,7 +869,12 @@ Quantity / Specs: ${qty}`;
       return;
     }
 
-    const summary = `Hello Krishna Foams Pvt. Ltd (Rotopacs), I would like factory pricing for: ${product}.\nDensity Tier: ${grade}\nName: ${fullName}${company ? " (" + company + ")" : ""}\nPhone: ${mobile}\nEmail: ${email}\nQuantity: ${quantity}\nSpecifications: ${message}`;
+    const saved = await saveRfqToDb({
+      source: "contact_form",
+      fullName, company, mobile, email, product, grade, quantity, message
+    });
+    const refTag = saved && saved.ref_code ? ` [${saved.ref_code}]` : "";
+    const summary = `Hello Krishna Foams Pvt. Ltd (Rotopacs), I would like factory pricing for: ${product}${refTag}.\nDensity Tier: ${grade}\nName: ${fullName}${company ? " (" + company + ")" : ""}\nPhone: ${mobile}\nEmail: ${email}\nQuantity: ${quantity}\nSpecifications: ${message}`;
     const subject = `RFQ: ${product} - ${fullName}`;
     const waUrl = `https://wa.me/916369656715?text=${encodeURIComponent(summary)}`;
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=leonexintern504@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
@@ -836,7 +882,7 @@ Quantity / Specs: ${qty}`;
 
     rfqFeedback.className = "form-feedback ok";
     rfqFeedback.innerHTML = `
-      <strong style="display:block;margin-bottom:6px">RFQ Summary Ready for ${product}</strong>
+      <strong style="display:block;margin-bottom:6px">${saved && saved.ref_code ? `Saved to Database (${saved.ref_code}) — ` : ""}RFQ Summary Ready for ${product}</strong>
       <span style="font-size:0.84rem">Choose your preferred dispatch channel to send directly to our Ambattur plant desk:</span>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
         <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">Send via WhatsApp ↗</a>
