@@ -158,9 +158,9 @@
       </div>
     </div>
     <div class="top-actions">
-      <a href="/api/rfq/export.csv" class="btn btn-copper">Export RFQs (CSV) ↓</a>
+      <a href="https://krishnanew.onrender.com/api/rfq/export.csv" class="btn btn-copper">Export RFQs (CSV) ↓</a>
       <button type="button" class="btn btn-outline-light" id="refreshBtn">Refresh ↻</button>
-      <a href="/" class="btn btn-outline-light">← Back to Website</a>
+      <a href="https://192221132.github.io/krishnanew/" class="btn btn-outline-light">← Back to Website</a>
     </div>
   </header>
 
@@ -265,6 +265,7 @@
   <div class="toast" id="toastEl"></div>
 
   <script>
+    const API_BASE = "https://krishnanew.onrender.com";
     let currentStatus = "";
     let toastTimer = null;
 
@@ -284,7 +285,7 @@
 
     async function loadStats() {
       try {
-        const res = await fetch("https://krishnanew.onrender.com/api/stats");
+        const res = await fetch(API_BASE + "/api/stats");
         if (!res.ok) throw new Error();
         const s = await res.json();
         document.getElementById("stTotal").textContent = s.rfq_total;
@@ -306,7 +307,7 @@
       if (q) params.set("q", q);
       const tbody = document.getElementById("rfqTbody");
       try {
-        const res = await fetch("/api/rfq?" + params.toString());
+        const res = await fetch(API_BASE + "/api/rfq?" + params.toString());
         if (!res.ok) throw new Error();
         const { enquiries } = await res.json();
         if (!enquiries.length) {
@@ -362,7 +363,7 @@
     async function loadProducts() {
       const tbody = document.getElementById("prodTbody");
       try {
-        const res = await fetch("/api/products");
+        const res = await fetch(API_BASE + "/api/products");
         const { products } = await res.json();
         tbody.innerHTML = products.map(p => `
           <tr>
@@ -385,7 +386,7 @@
     async function loadEstimates() {
       const tbody = document.getElementById("estTbody");
       try {
-        const res = await fetch("/api/estimates");
+        const res = await fetch(API_BASE + "/api/estimates");
         const { estimates } = await res.json();
         if (!estimates.length) {
           tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No weight calculator estimates logged yet.</td></tr>';
@@ -436,7 +437,7 @@
       if (!sel) return;
       const id = sel.dataset.rfqStatus;
       const status = sel.value;
-      const res = await fetch(`/api/rfq/${id}`, {
+      const res = await fetch(API_BASE + `/api/rfq/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status })
@@ -452,13 +453,13 @@
       const del = e.target.closest("[data-rfq-del]");
       if (del) {
         if (!confirm("Delete this RFQ record from the database?")) return;
-        const res = await fetch(`https://krishnanew.onrender.com/api/rfq/${del.dataset.rfqDel}`, { method: "DELETE" });
+        const res = await fetch(API_BASE + `/api/rfq/${del.dataset.rfqDel}`, { method: "DELETE" });
         if (res.ok) { refreshAll(); showToast("RFQ deleted"); }
         return;
       }
       const stockBtn = e.target.closest("[data-toggle-stock]");
       if (stockBtn) {
-        const res = await fetch(`/api/products/${stockBtn.dataset.toggleStock}`, {
+        const res = await fetch(API_BASE + `/api/products/${stockBtn.dataset.toggleStock}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ in_stock: Number(stockBtn.dataset.val) })
