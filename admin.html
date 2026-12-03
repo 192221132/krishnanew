@@ -452,7 +452,7 @@
       const del = e.target.closest("[data-rfq-del]");
       if (del) {
         if (!confirm("Delete this RFQ record from the database?")) return;
-        const res = await fetch(`/api/rfq/${del.dataset.rfqDel}`, { method: "DELETE" });
+        const res = await fetch(`https://krishnanew.onrender.com/api/rfq/${del.dataset.rfqDel}`, { method: "DELETE" });
         if (res.ok) { refreshAll(); showToast("RFQ deleted"); }
         return;
       }
