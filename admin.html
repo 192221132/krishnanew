@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rotopacs Admin — RFQ &amp; Product Database</title>
+  <title>Rotopacs Admin — RFQ & Product Database</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,111 +23,43 @@
       --font-mono: 'JetBrains Mono', monospace;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      background: var(--stone);
-      color: var(--ink);
-      line-height: 1.5;
-    }
-    header {
-      background: var(--obsidian);
-      color: var(--stone);
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
+    body { margin: 0; font-family: var(--font-sans); background: var(--stone); color: var(--ink); line-height: 1.5; }
+    header { background: var(--obsidian); color: var(--stone); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .mark {
-      width: 36px; height: 36px; border-radius: 8px;
-      background: var(--copper); color: #fff;
-      display: grid; place-items: center;
-      font-family: var(--font-display); font-weight: 600; font-size: 1.1rem;
-    }
+    .mark { width: 36px; height: 36px; border-radius: 8px; background: var(--copper); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
     .brand strong { display: block; font-size: 1rem; }
     .brand span { font-family: var(--font-mono); font-size: 0.72rem; color: #A9B0B7; }
     .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px; border-radius: 8px; font-size: 0.84rem;
-      font-weight: 600; cursor: pointer; text-decoration: none;
-      border: 1px solid transparent; transition: 0.15s ease;
-    }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; border: 1px solid transparent; transition: 0.15s ease; }
     .btn-copper { background: var(--copper); color: #fff; }
     .btn-copper:hover { background: var(--copper-dark); }
     .btn-outline-light { background: transparent; color: var(--stone); border-color: rgba(255,255,255,0.22); }
     .btn-outline-light:hover { background: rgba(255,255,255,0.08); }
-    .btn-outline { background: var(--paper); color: var(--ink); border-color: var(--line); }
-    .btn-outline:hover { border-color: var(--ink); }
     .btn-wa { background: var(--wa); color: #fff; padding: 5px 10px; font-size: 0.76rem; }
     .btn-mail { background: var(--obsidian); color: #fff; padding: 5px 10px; font-size: 0.76rem; }
     .btn-danger { background: #FFF0F0; color: #B42318; border-color: #FECDCA; padding: 5px 10px; font-size: 0.76rem; }
-    .btn-danger:hover { background: #FEE4E2; }
-
     .container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 14px; margin-bottom: 24px;
-    }
-    .stat-card {
-      background: var(--paper); border: 1px solid var(--line);
-      border-radius: 12px; padding: 16px 18px;
-    }
-    .stat-card small {
-      font-family: var(--font-mono); font-size: 0.7rem;
-      text-transform: uppercase; color: var(--ink-muted); letter-spacing: 0.04em;
-    }
-    .stat-card strong {
-      display: block; font-family: var(--font-display);
-      font-size: 1.9rem; font-weight: 500; margin-top: 4px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .stat-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .stat-card small { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--ink-muted); letter-spacing: 0.04em; }
+    .stat-card strong { display: block; font-family: var(--font-display); font-size: 1.9rem; font-weight: 500; margin-top: 4px; }
     .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-    .tab-btn {
-      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--paper); font-weight: 600; font-size: 0.85rem; cursor: pointer;
-    }
+    .tab-btn { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
     .tab-btn.active { background: var(--obsidian); color: var(--stone); border-color: var(--obsidian); }
-
-    .toolbar {
-      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; margin-bottom: 14px;
-    }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill {
-      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--paper); font-size: 0.8rem; cursor: pointer; font-weight: 500;
-    }
+    .pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-size: 0.8rem; cursor: pointer; font-weight: 500; }
     .pill.active { background: var(--copper); color: #fff; border-color: var(--copper); }
-    .search-input {
-      padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px;
-      font-size: 0.86rem; min-width: 260px; background: var(--paper);
-    }
-
-    .table-card {
-      background: var(--paper); border: 1px solid var(--line);
-      border-radius: 12px; overflow: hidden;
-    }
+    .search-input { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.86rem; min-width: 260px; background: var(--paper); }
+    .table-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
     .table-scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th {
-      background: #FAF8F5; font-family: var(--font-mono); font-size: 0.72rem;
-      text-transform: uppercase; color: var(--ink-muted); letter-spacing: 0.04em;
-    }
+    th { background: #FAF8F5; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--ink-muted); letter-spacing: 0.04em; }
     tr:last-child td { border-bottom: none; }
     .ref-code { font-family: var(--font-mono); font-weight: 600; color: var(--copper); font-size: 0.8rem; }
-    .source-tag {
-      display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 4px;
-      font-family: var(--font-mono); font-size: 0.68rem; background: #F1EFEA; color: var(--ink-muted);
-    }
-    select.status-select {
-      padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line);
-      font-weight: 600; font-size: 0.78rem; cursor: pointer;
-    }
+    .source-tag { display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.68rem; background: #F1EFEA; color: var(--ink-muted); }
+    select.status-select { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); font-weight: 600; font-size: 0.78rem; cursor: pointer; }
     .status-new { background: #FEF3C7; color: #92400E; }
     .status-quoted { background: #DBEAFE; color: #1E40AF; }
     .status-closed { background: #DCFCE7; color: #166534; }
@@ -136,15 +68,8 @@
     .empty-state { padding: 48px 20px; text-align: center; color: var(--ink-muted); }
     .panel { display: none; }
     .panel.active { display: block; }
-    .server-warn {
-      display: none; background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E;
-      padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-size: 0.88rem;
-    }
-    .toast {
-      position: fixed; right: 20px; bottom: 20px; background: var(--obsidian); color: #fff;
-      padding: 10px 16px; border-radius: 8px; font-size: 0.84rem;
-      opacity: 0; pointer-events: none; transition: 0.2s ease;
-    }
+    .server-warn { display: none; background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E; padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-size: 0.88rem; }
+    .toast { position: fixed; right: 20px; bottom: 20px; background: var(--obsidian); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 0.84rem; opacity: 0; pointer-events: none; transition: 0.2s ease; }
     .toast.show { opacity: 1; }
   </style>
 </head>
@@ -154,11 +79,11 @@
       <div class="mark">K</div>
       <div>
         <strong>Krishna Foams Pvt. Ltd (Rotopacs)</strong>
-        <span>SQLITE DATABASE &amp; RFQ ADMIN DESK</span>
+        <span>GOOGLE SHEETS DATABASE &amp; RFQ ADMIN DESK</span>
       </div>
     </div>
     <div class="top-actions">
-      <a href="https://krishnanew.onrender.com/api/rfq/export.csv" class="btn btn-copper">Export RFQs (CSV) ↓</a>
+      <button type="button" class="btn btn-copper" id="exportBtn">Export RFQs (CSV) ↓</button>
       <button type="button" class="btn btn-outline-light" id="refreshBtn">Refresh ↻</button>
       <a href="https://192221132.github.io/krishnanew/" class="btn btn-outline-light">← Back to Website</a>
     </div>
@@ -166,7 +91,7 @@
 
   <main class="container">
     <div class="server-warn" id="serverWarn">
-      <strong>Database server not detected.</strong> Run <code>python server.py</code> in your VS Code terminal and open <code>http://localhost:8000/admin.html</code>.
+      <strong>Google Sheet not connected.</strong> Check your Apps Script deployment is set to Anyone.
     </div>
 
     <div class="stats-grid">
@@ -174,8 +99,8 @@
       <div class="stat-card"><small>New Enquiries</small><strong id="stNew" style="color:#B45309">—</strong></div>
       <div class="stat-card"><small>Quoted</small><strong id="stQuoted" style="color:#1D4ED8">—</strong></div>
       <div class="stat-card"><small>Closed / Won</small><strong id="stClosed" style="color:#15803D">—</strong></div>
-      <div class="stat-card"><small>Catalog Products</small><strong id="stProds">—</strong></div>
-      <div class="stat-card"><small>Weight Estimates</small><strong id="stEst">—</strong></div>
+      <div class="stat-card"><small>Catalog Products</small><strong id="stProds">11</strong></div>
+      <div class="stat-card"><small>Source</small><strong style="font-size:1.2rem;margin-top:10px">Google Sheets ✅</strong></div>
     </div>
 
     <div class="tabs">
@@ -184,7 +109,6 @@
       <button type="button" class="tab-btn" data-tab="estimates">Weight Calculator Logs</button>
     </div>
 
-    <!-- PANEL 1: RFQ ENQUIRIES -->
     <section class="panel active" id="panel-rfq">
       <div class="toolbar">
         <div class="filter-group" id="statusFilters">
@@ -198,83 +122,39 @@
       <div class="table-card">
         <div class="table-scroll">
           <table>
-            <thead>
-              <tr>
-                <th>Ref / Date</th>
-                <th>Customer</th>
-                <th>Product &amp; Qty</th>
-                <th>Specifications</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="rfqTbody">
-              <tr><td colspan="6" class="empty-state">Loading database records...</td></tr>
-            </tbody>
+            <thead><tr><th>Ref / Date</th><th>Customer</th><th>Product &amp; Qty</th><th>Specifications</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="rfqTbody"><tr><td colspan="6" class="empty-state">Loading from Google Sheets...</td></tr></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- PANEL 2: PRODUCTS -->
     <section class="panel" id="panel-products">
-      <div class="table-card">
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>SKU</th>
-                <th>Product Name</th>
-                <th>Category</th>
-                <th>Summary</th>
-                <th>Availability</th>
-              </tr>
-            </thead>
-            <tbody id="prodTbody">
-              <tr><td colspan="5" class="empty-state">Loading products...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <div class="table-card"><div class="table-scroll">
+        <table><thead><tr><th>SKU</th><th>Product Name</th><th>Category</th><th>Summary</th><th>Availability</th></tr></thead>
+        <tbody id="prodTbody"><tr><td colspan="5" class="empty-state">Loading products...</td></tr></tbody></table>
+      </div></div>
     </section>
 
-    <!-- PANEL 3: ESTIMATES -->
     <section class="panel" id="panel-estimates">
-      <div class="table-card">
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Dimensions (L × W × T)</th>
-                <th>Density</th>
-                <th>Batch Qty</th>
-                <th>Unit / Total Weight</th>
-                <th>Tier</th>
-              </tr>
-            </thead>
-            <tbody id="estTbody">
-              <tr><td colspan="6" class="empty-state">Loading calculator logs...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <div class="table-card"><div class="table-scroll">
+        <table><thead><tr><th>Date</th><th>Dimensions (L × W × T)</th><th>Density</th><th>Batch Qty</th><th>Unit / Total Weight</th><th>Tier</th></tr></thead>
+        <tbody id="estTbody"><tr><td colspan="6" class="empty-state">Google Sheets version - Calculator logs are not stored in Sheet. RFQs only.</td></tr></tbody></table>
+      </div></div>
     </section>
   </main>
 
   <div class="toast" id="toastEl"></div>
 
   <script>
-    const API_BASE = "https://krishnanew.onrender.com";
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbxWRurRBFJCJPWBmmYwIvBO9JVyXfqAc3Jlb0PL5j3BvyKmJuoUxrjmipDMRGFLf7p6jA/exec";
     let currentStatus = "";
+    let allEnquiries = [];
     let toastTimer = null;
 
     function esc(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
-
     function showToast(msg) {
       const el = document.getElementById("toastEl");
       el.textContent = msg;
@@ -282,133 +162,116 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
     }
-
-    async function loadStats() {
-      try {
-        const res = await fetch(API_BASE + "/api/stats");
-        if (!res.ok) throw new Error();
-        const s = await res.json();
-        document.getElementById("stTotal").textContent = s.rfq_total;
-        document.getElementById("stNew").textContent = s.rfq_new;
-        document.getElementById("stQuoted").textContent = s.rfq_quoted;
-        document.getElementById("stClosed").textContent = s.rfq_closed;
-        document.getElementById("stProds").textContent = s.products_total;
-        document.getElementById("stEst").textContent = s.estimates_total;
-        document.getElementById("serverWarn").style.display = "none";
-      } catch (e) {
-        document.getElementById("serverWarn").style.display = "block";
-      }
+    function formatDate(v) {
+      if (!v) return "";
+      try { const d = new Date(v); if (!isNaN(d)) return d.toLocaleString("en-IN"); } catch(e) {}
+      return String(v);
     }
 
-    async function loadRfqs() {
-      const q = (document.getElementById("rfqSearch").value || "").trim();
-      const params = new URLSearchParams();
-      if (currentStatus) params.set("status", currentStatus);
-      if (q) params.set("q", q);
+    // Map Google Sheet row (headers) -> Admin format
+    function mapRow(row, idx) {
+      return {
+        id: idx + 1,
+        ref_code: row["Ref Code"] || row["Ref"] || ("RFQ-" + (idx + 1)),
+        created_at: formatDate(row["Timestamp"] || row["Date"] || ""),
+        full_name: row["Full Name"] || row["Name"] || "",
+        company: row["Company"] || "",
+        mobile: String(row["Mobile"] || row["Phone"] || ""),
+        email: row["Email"] || "",
+        product: row["Product"] || "",
+        density_grade: row["Density Grade"] || row["Density"] || "",
+        quantity: row["Quantity"] || "",
+        specifications: row["Specifications"] || row["Message"] || "",
+        source: row["Source"] || "contact_form",
+        status: (String(row["Status"] || "new").toLowerCase() || "new")
+      };
+    }
+
+    async function loadAll() {
       const tbody = document.getElementById("rfqTbody");
       try {
-        const res = await fetch(API_BASE + "/api/rfq?" + params.toString());
-        if (!res.ok) throw new Error();
-        const { enquiries } = await res.json();
-        if (!enquiries.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No RFQ enquiries saved yet. Submit a quote on the main website to see it appear here instantly.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = enquiries.map(r => {
-          const digits = (r.mobile || "").replace(/\D/g, "");
-          const replyText = `Hello ${r.full_name}, thank you for your enquiry (${r.ref_code}) for ${r.product} at Krishna Foams Pvt. Ltd (Rotopacs).`;
-          const waHref = digits ? `https://wa.me/${digits.length === 10 ? "91" + digits : digits}?text=${encodeURIComponent(replyText)}` : "";
-          const gmailHref = r.email ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(r.email)}&su=${encodeURIComponent("Re: " + r.ref_code + " - " + r.product)}&body=${encodeURIComponent(replyText)}` : "";
-          return `
-            <tr>
-              <td>
-                <div class="ref-code">${esc(r.ref_code)}</div>
-                <div style="font-size:0.76rem;color:var(--ink-muted)">${esc(r.created_at)}</div>
-                <span class="source-tag">${r.source === "product_instant" ? "Product Page" : "Contact RFQ"}</span>
-              </td>
-              <td>
-                <strong>${esc(r.full_name)}</strong>
-                ${r.company ? `<div style="font-size:0.8rem;color:var(--ink-muted)">${esc(r.company)}</div>` : ""}
-                ${r.mobile ? `<div style="font-size:0.8rem">${esc(r.mobile)}</div>` : ""}
-                ${r.email ? `<div style="font-size:0.78rem;color:var(--ink-muted)">${esc(r.email)}</div>` : ""}
-              </td>
-              <td>
-                <strong>${esc(r.product)}</strong>
-                <div style="font-size:0.8rem;color:var(--ink-muted)">Qty: ${esc(r.quantity)}</div>
-                ${r.density_grade ? `<div style="font-size:0.76rem;color:var(--copper)">${esc(r.density_grade)}</div>` : ""}
-              </td>
-              <td><div class="spec-preview">${esc(r.specifications || "—")}</div></td>
-              <td>
-                <select class="status-select status-${esc(r.status)}" data-rfq-status="${r.id}">
-                  <option value="new" ${r.status === "new" ? "selected" : ""}>New</option>
-                  <option value="quoted" ${r.status === "quoted" ? "selected" : ""}>Quoted</option>
-                  <option value="closed" ${r.status === "closed" ? "selected" : ""}>Closed</option>
-                </select>
-              </td>
-              <td>
-                <div class="row-actions">
-                  ${waHref ? `<a href="${waHref}" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>` : ""}
-                  ${gmailHref ? `<a href="${gmailHref}" target="_blank" rel="noopener" class="btn btn-mail">Gmail</a>` : ""}
-                  <button type="button" class="btn btn-danger" data-rfq-del="${r.id}">Delete</button>
-                </div>
-              </td>
-            </tr>
-          `;
-        }).join("");
+        const res = await fetch(SHEET_URL);
+        if (!res.ok) throw new Error("fetch failed");
+        const data = await res.json();
+        const rows = data.enquiries || data.data || data || [];
+        // Skip empty rows
+        allEnquiries = rows.filter(r => r["Full Name"] || r["Ref Code"] || r["Mobile"] || r["Email"]).map(mapRow);
+        // Newest first
+        allEnquiries.reverse();
+
+        const total = allEnquiries.length;
+        const nNew = allEnquiries.filter(r => r.status === "new").length;
+        const nQuoted = allEnquiries.filter(r => r.status === "quoted").length;
+        const nClosed = allEnquiries.filter(r => r.status === "closed").length;
+        document.getElementById("stTotal").textContent = total;
+        document.getElementById("stNew").textContent = nNew;
+        document.getElementById("stQuoted").textContent = nQuoted;
+        document.getElementById("stClosed").textContent = nClosed;
+        document.getElementById("serverWarn").style.display = "none";
+        renderRfqs();
       } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Unable to reach /api/rfq. Start the server with <code>python server.py</code>.</td></tr>';
+        document.getElementById("serverWarn").style.display = "block";
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Unable to reach Google Sheet. Check Apps Script is Deployed as Anyone.</td></tr>';
       }
     }
 
-    async function loadProducts() {
-      const tbody = document.getElementById("prodTbody");
-      try {
-        const res = await fetch(API_BASE + "/api/products");
-        const { products } = await res.json();
-        tbody.innerHTML = products.map(p => `
+    function renderRfqs() {
+      const q = (document.getElementById("rfqSearch").value || "").trim().toLowerCase();
+      const tbody = document.getElementById("rfqTbody");
+      let list = allEnquiries;
+      if (currentStatus) list = list.filter(r => r.status === currentStatus);
+      if (q) list = list.filter(r => [r.ref_code, r.full_name, r.company, r.mobile, r.email, r.product].join(" ").toLowerCase().includes(q));
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No RFQ enquiries saved yet. Submit a quote on the main website to see it appear here instantly.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(r => {
+        const digits = (r.mobile || "").replace(/\D/g, "");
+        const replyText = `Hello ${r.full_name}, thank you for your enquiry (${r.ref_code}) for ${r.product} at Krishna Foams Pvt. Ltd (Rotopacs).`;
+        const waHref = digits ? `https://wa.me/${digits.length === 10 ? "91" + digits : digits}?text=${encodeURIComponent(replyText)}` : "";
+        const gmailHref = r.email ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(r.email)}&su=${encodeURIComponent("Re: " + r.ref_code + " - " + r.product)}&body=${encodeURIComponent(replyText)}` : "";
+        return `
           <tr>
-            <td><span class="ref-code">${esc(p.sku)}</span></td>
-            <td><strong>${esc(p.name)}</strong></td>
-            <td style="text-transform:uppercase;font-family:var(--font-mono);font-size:0.76rem">${esc(p.category)}</td>
-            <td style="color:var(--ink-muted);font-size:0.82rem">${esc(p.short_desc)}</td>
-            <td>
-              <button type="button" class="btn ${p.in_stock ? "btn-wa" : "btn-danger"}" data-toggle-stock="${p.id}" data-val="${p.in_stock ? 0 : 1}">
-                ${p.in_stock ? "In Stock" : "Out of Stock"}
-              </button>
-            </td>
-          </tr>
-        `).join("");
-      } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Unable to load products.</td></tr>';
-      }
+            <td><div class="ref-code">${esc(r.ref_code)}</div><div style="font-size:0.76rem;color:var(--ink-muted)">${esc(r.created_at)}</div><span class="source-tag">${r.source === "product_instant" ? "Product Page" : "Contact RFQ"}</span></td>
+            <td><strong>${esc(r.full_name)}</strong>${r.company ? `<div style="font-size:0.8rem;color:var(--ink-muted)">${esc(r.company)}</div>` : ""}${r.mobile ? `<div style="font-size:0.8rem">${esc(r.mobile)}</div>` : ""}${r.email ? `<div style="font-size:0.78rem;color:var(--ink-muted)">${esc(r.email)}</div>` : ""}</td>
+            <td><strong>${esc(r.product)}</strong><div style="font-size:0.8rem;color:var(--ink-muted)">Qty: ${esc(r.quantity)}</div>${r.density_grade ? `<div style="font-size:0.76rem;color:var(--copper)">${esc(r.density_grade)}</div>` : ""}</td>
+            <td><div class="spec-preview">${esc(r.specifications || "—")}</div></td>
+            <td><span class="status-select status-${esc(r.status)}" style="padding:5px 8px;border-radius:6px;display:inline-block">${esc(r.status)}</span><div style="font-size:0.68rem;color:var(--ink-muted);margin-top:4px">Change in Sheet</div></td>
+            <td><div class="row-actions">${waHref ? `<a href="${waHref}" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>` : ""}${gmailHref ? `<a href="${gmailHref}" target="_blank" rel="noopener" class="btn btn-mail">Gmail</a>` : ""}</div></td>
+          </tr>`;
+      }).join("");
     }
 
-    async function loadEstimates() {
-      const tbody = document.getElementById("estTbody");
-      try {
-        const res = await fetch(API_BASE + "/api/estimates");
-        const { estimates } = await res.json();
-        if (!estimates.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No weight calculator estimates logged yet.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = estimates.map(e => `
-          <tr>
-            <td style="font-size:0.78rem;color:var(--ink-muted)">${esc(e.created_at)}</td>
-            <td><strong>${e.length_mm} × ${e.width_mm} × ${e.thickness_mm} mm</strong></td>
-            <td>${e.density_kg_m3} kg/m³</td>
-            <td>${e.quantity} pcs</td>
-            <td>${e.unit_weight_kg.toFixed(2)} kg / <strong>${e.total_weight_kg.toFixed(2)} kg</strong></td>
-            <td>${esc(e.density_tier)}</td>
-          </tr>
-        `).join("");
-      } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Unable to load estimates.</td></tr>';
-      }
+    function loadProducts() {
+      const products = [
+        { sku: "RP-01", name: "EPE Foam Sheets", category: "EPE", short_desc: "Protective packaging foam sheets", in_stock: 1 },
+        { sku: "RP-02", name: "EPE Foam Rolls", category: "EPE", short_desc: "Continuous rolls for wrapping", in_stock: 1 },
+        { sku: "RP-03", name: "PU Foam Blocks", category: "PU", short_desc: "Polyurethane foam blocks", in_stock: 1 },
+        { sku: "RP-04", name: "XLPE Foam", category: "XLPE", short_desc: "Cross-linked polyethylene foam", in_stock: 1 },
+        { sku: "RP-05", name: "EVA Foam Sheets", category: "EVA", short_desc: "High density EVA sheets", in_stock: 1 },
+        { sku: "RP-06", name: "Foam Packaging Inserts", category: "Custom", short_desc: "Custom cut inserts", in_stock: 1 },
+        { sku: "RP-07", name: "Foam Corner Protectors", category: "Custom", short_desc: "Edge & corner protection", in_stock: 1 },
+        { sku: "RP-08", name: "Anti-Static Foam", category: "EPE", short_desc: "ESD safe foam for electronics", in_stock: 1 },
+        { sku: "RP-09", name: "Foam Tubes / Profiles", category: "Custom", short_desc: "Pipe insulation & profiles", in_stock: 1 },
+        { sku: "RP-10", name: "Laminated Foam", category: "Custom", short_desc: "Foam + film lamination", in_stock: 1 },
+        { sku: "RP-11", name: "Mattress / Cushion Foam", category: "PU", short_desc: "Comfort foam for furniture", in_stock: 1 }
+      ];
+      document.getElementById("prodTbody").innerHTML = products.map(p => `
+        <tr><td><span class="ref-code">${esc(p.sku)}</span></td><td><strong>${esc(p.name)}</strong></td><td style="text-transform:uppercase;font-family:var(--font-mono);font-size:0.76rem">${esc(p.category)}</td><td style="color:var(--ink-muted);font-size:0.82rem">${esc(p.short_desc)}</td><td><span class="btn btn-wa">In Stock</span></td></tr>
+      `).join("");
     }
 
-    async function refreshAll() {
-      await Promise.all([loadStats(), loadRfqs(), loadProducts(), loadEstimates()]);
+    function exportCSV() {
+      if (!allEnquiries.length) { showToast("No data to export"); return; }
+      const headers = ["Ref Code","Date","Full Name","Company","Mobile","Email","Product","Density Grade","Quantity","Specifications","Source","Status"];
+      const rows = allEnquiries.map(r => [r.ref_code, r.created_at, r.full_name, r.company, r.mobile, r.email, r.product, r.density_grade, r.quantity, r.specifications, r.source, r.status]);
+      const csv = [headers, ...rows].map(row => row.map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "krishna-foams-rfq.csv";
+      a.click();
+      showToast("CSV Downloaded");
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -419,56 +282,20 @@
         document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
       });
     });
-
     document.getElementById("statusFilters").addEventListener("click", e => {
       const pill = e.target.closest(".pill");
       if (!pill) return;
       document.querySelectorAll("#statusFilters .pill").forEach(p => p.classList.remove("active"));
       pill.classList.add("active");
       currentStatus = pill.dataset.status;
-      loadRfqs();
+      renderRfqs();
     });
+    document.getElementById("rfqSearch").addEventListener("input", renderRfqs);
+    document.getElementById("refreshBtn").addEventListener("click", () => { loadAll(); showToast("Refreshed from Google Sheets"); });
+    document.getElementById("exportBtn").addEventListener("click", exportCSV);
 
-    document.getElementById("rfqSearch").addEventListener("input", loadRfqs);
-    document.getElementById("refreshBtn").addEventListener("click", () => { refreshAll(); showToast("Database refreshed"); });
-
-    document.addEventListener("change", async e => {
-      const sel = e.target.closest("[data-rfq-status]");
-      if (!sel) return;
-      const id = sel.dataset.rfqStatus;
-      const status = sel.value;
-      const res = await fetch(API_BASE + `/api/rfq/${id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status })
-      });
-      if (res.ok) {
-        sel.className = `status-select status-${status}`;
-        loadStats();
-        showToast(`Status updated to ${status}`);
-      }
-    });
-
-    document.addEventListener("click", async e => {
-      const del = e.target.closest("[data-rfq-del]");
-      if (del) {
-        if (!confirm("Delete this RFQ record from the database?")) return;
-        const res = await fetch(API_BASE + `/api/rfq/${del.dataset.rfqDel}`, { method: "DELETE" });
-        if (res.ok) { refreshAll(); showToast("RFQ deleted"); }
-        return;
-      }
-      const stockBtn = e.target.closest("[data-toggle-stock]");
-      if (stockBtn) {
-        const res = await fetch(API_BASE + `/api/products/${stockBtn.dataset.toggleStock}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ in_stock: Number(stockBtn.dataset.val) })
-        });
-        if (res.ok) { loadProducts(); showToast("Product availability updated"); }
-      }
-    });
-
-    refreshAll();
+    loadAll();
+    loadProducts();
   </script>
 </body>
 </html>
