@@ -284,7 +284,7 @@
 
     async function loadStats() {
       try {
-        const res = await fetch("/api/stats");
+        const res = await fetch("https://krishnanew.onrender.com/api/stats");
         if (!res.ok) throw new Error();
         const s = await res.json();
         document.getElementById("stTotal").textContent = s.rfq_total;
