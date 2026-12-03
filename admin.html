@@ -1,301 +1,157 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rotopacs Admin — RFQ & Product Database</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --stone: #F5F2EC;
-      --paper: #FFFFFF;
-      --obsidian: #151718;
-      --ink: #1C1E20;
-      --ink-muted: #5C6268;
-      --copper: #B85D32;
-      --copper-dark: #944723;
-      --line: rgba(21, 23, 24, 0.12);
-      --wa: #1A8F4B;
-      --font-display: 'Fraunces', Georgia, serif;
-      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: var(--font-sans); background: var(--stone); color: var(--ink); line-height: 1.5; }
-    header { background: var(--obsidian); color: var(--stone); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .mark { width: 36px; height: 36px; border-radius: 8px; background: var(--copper); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
-    .brand strong { display: block; font-size: 1rem; }
-    .brand span { font-family: var(--font-mono); font-size: 0.72rem; color: #A9B0B7; }
-    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; border: 1px solid transparent; transition: 0.15s ease; }
-    .btn-copper { background: var(--copper); color: #fff; }
-    .btn-copper:hover { background: var(--copper-dark); }
-    .btn-outline-light { background: transparent; color: var(--stone); border-color: rgba(255,255,255,0.22); }
-    .btn-outline-light:hover { background: rgba(255,255,255,0.08); }
-    .btn-wa { background: var(--wa); color: #fff; padding: 5px 10px; font-size: 0.76rem; }
-    .btn-mail { background: var(--obsidian); color: #fff; padding: 5px 10px; font-size: 0.76rem; }
-    .btn-danger { background: #FFF0F0; color: #B42318; border-color: #FECDCA; padding: 5px 10px; font-size: 0.76rem; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 24px; }
-    .stat-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-    .stat-card small { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--ink-muted); letter-spacing: 0.04em; }
-    .stat-card strong { display: block; font-family: var(--font-display); font-size: 1.9rem; font-weight: 500; margin-top: 4px; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-    .tab-btn { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
-    .tab-btn.active { background: var(--obsidian); color: var(--stone); border-color: var(--obsidian); }
-    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-size: 0.8rem; cursor: pointer; font-weight: 500; }
-    .pill.active { background: var(--copper); color: #fff; border-color: var(--copper); }
-    .search-input { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.86rem; min-width: 260px; background: var(--paper); }
-    .table-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-    .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { background: #FAF8F5; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--ink-muted); letter-spacing: 0.04em; }
-    tr:last-child td { border-bottom: none; }
-    .ref-code { font-family: var(--font-mono); font-weight: 600; color: var(--copper); font-size: 0.8rem; }
-    .source-tag { display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.68rem; background: #F1EFEA; color: var(--ink-muted); }
-    select.status-select { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); font-weight: 600; font-size: 0.78rem; cursor: pointer; }
-    .status-new { background: #FEF3C7; color: #92400E; }
-    .status-quoted { background: #DBEAFE; color: #1E40AF; }
-    .status-closed { background: #DCFCE7; color: #166534; }
-    .spec-preview { max-width: 280px; white-space: pre-wrap; font-size: 0.8rem; color: var(--ink-muted); }
-    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .empty-state { padding: 48px 20px; text-align: center; color: var(--ink-muted); }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .server-warn { display: none; background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E; padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-size: 0.88rem; }
-    .toast { position: fixed; right: 20px; bottom: 20px; background: var(--obsidian); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 0.84rem; opacity: 0; pointer-events: none; transition: 0.2s ease; }
-    .toast.show { opacity: 1; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotopacs Admin — RFQ & Product Database</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#F5F2EC;--paper:#FFFFFF;--obsidian:#151718;--ink:#1C1E20;--ink-muted:#5C6268;--copper:#B85D32;--copper-dark:#944723;--line:rgba(21,23,24,0.12);--wa:#1A8F4B;--font-display:'Fraunces',Georgia,serif;--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box}body{margin:0;font-family:var(--font-sans);background:var(--stone);color:var(--ink);line-height:1.5}
+header{background:var(--obsidian);color:var(--stone);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:36px;height:36px;border-radius:8px;background:var(--copper);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:600;font-size:1.1rem}
+.brand strong{display:block;font-size:1rem}.brand span{font-family:var(--font-mono);font-size:.72rem;color:#A9B0B7}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;border:1px solid transparent}
+.btn-copper{background:var(--copper);color:#fff}.btn-outline-light{background:transparent;color:var(--stone);border-color:rgba(255,255,255,.22)}
+.btn-wa{background:var(--wa);color:#fff;padding:5px 10px;font-size:.76rem}.btn-mail{background:var(--obsidian);color:#fff;padding:5px 10px;font-size:.76rem}
+.container{max-width:1280px;margin:0 auto;padding:28px 24px 64px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.stat-card small{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;color:var(--ink-muted)}
+.stat-card strong{display:block;font-family:var(--font-display);font-size:1.9rem;font-weight:500;margin-top:4px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab-btn{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:.85rem;cursor:pointer}
+.tab-btn.active{background:var(--obsidian);color:var(--stone)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.filter-group{display:flex;gap:6px;flex-wrap:wrap}
+.pill{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:.8rem;cursor:pointer}
+.pill.active{background:var(--copper);color:#fff}
+.search-input{padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:.86rem;min-width:260px;background:var(--paper)}
+.table-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#FAF8F5;font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;color:var(--ink-muted)}
+.ref-code{font-family:var(--font-mono);font-weight:600;color:var(--copper);font-size:.8rem}
+.source-tag{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:4px;font-family:var(--font-mono);font-size:.68rem;background:#F1EFEA;color:var(--ink-muted)}
+.spec-preview{max-width:280px;white-space:pre-wrap;font-size:.8rem;color:var(--ink-muted)}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}.empty-state{padding:48px 20px;text-align:center;color:var(--ink-muted)}
+.panel{display:none}.panel.active{display:block}
+.server-warn{display:none;background:#FEF3C7;border:1px solid #F59E0B;color:#92400E;padding:12px 16px;border-radius:10px;margin-bottom:18px;font-size:.88rem}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--obsidian);color:#fff;padding:10px 16px;border-radius:8px;font-size:.84rem;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="mark">K</div>
-      <div>
-        <strong>Krishna Foams Pvt. Ltd (Rotopacs)</strong>
-        <span>GOOGLE SHEETS DATABASE &amp; RFQ ADMIN DESK</span>
-      </div>
-    </div>
-    <div class="top-actions">
-      <button type="button" class="btn btn-copper" id="exportBtn">Export RFQs (CSV) ↓</button>
-      <button type="button" class="btn btn-outline-light" id="refreshBtn">Refresh ↻</button>
-      <a href="https://192221132.github.io/krishnanew/" class="btn btn-outline-light">← Back to Website</a>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="server-warn" id="serverWarn">
-      <strong>Google Sheet not connected.</strong> Check your Apps Script deployment is set to Anyone.
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-card"><small>Total RFQs</small><strong id="stTotal">—</strong></div>
-      <div class="stat-card"><small>New Enquiries</small><strong id="stNew" style="color:#B45309">—</strong></div>
-      <div class="stat-card"><small>Quoted</small><strong id="stQuoted" style="color:#1D4ED8">—</strong></div>
-      <div class="stat-card"><small>Closed / Won</small><strong id="stClosed" style="color:#15803D">—</strong></div>
-      <div class="stat-card"><small>Catalog Products</small><strong id="stProds">11</strong></div>
-      <div class="stat-card"><small>Source</small><strong style="font-size:1.2rem;margin-top:10px">Google Sheets ✅</strong></div>
-    </div>
-
-    <div class="tabs">
-      <button type="button" class="tab-btn active" data-tab="rfq">RFQ Enquiries</button>
-      <button type="button" class="tab-btn" data-tab="products">Products Table (11)</button>
-      <button type="button" class="tab-btn" data-tab="estimates">Weight Calculator Logs</button>
-    </div>
-
-    <section class="panel active" id="panel-rfq">
-      <div class="toolbar">
-        <div class="filter-group" id="statusFilters">
-          <button type="button" class="pill active" data-status="">All</button>
-          <button type="button" class="pill" data-status="new">New</button>
-          <button type="button" class="pill" data-status="quoted">Quoted</button>
-          <button type="button" class="pill" data-status="closed">Closed</button>
-        </div>
-        <input type="search" id="rfqSearch" class="search-input" placeholder="Search ref, name, company, product...">
-      </div>
-      <div class="table-card">
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Ref / Date</th><th>Customer</th><th>Product &amp; Qty</th><th>Specifications</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody id="rfqTbody"><tr><td colspan="6" class="empty-state">Loading from Google Sheets...</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" id="panel-products">
-      <div class="table-card"><div class="table-scroll">
-        <table><thead><tr><th>SKU</th><th>Product Name</th><th>Category</th><th>Summary</th><th>Availability</th></tr></thead>
-        <tbody id="prodTbody"><tr><td colspan="5" class="empty-state">Loading products...</td></tr></tbody></table>
-      </div></div>
-    </section>
-
-    <section class="panel" id="panel-estimates">
-      <div class="table-card"><div class="table-scroll">
-        <table><thead><tr><th>Date</th><th>Dimensions (L × W × T)</th><th>Density</th><th>Batch Qty</th><th>Unit / Total Weight</th><th>Tier</th></tr></thead>
-        <tbody id="estTbody"><tr><td colspan="6" class="empty-state">Google Sheets version - Calculator logs are not stored in Sheet. RFQs only.</td></tr></tbody></table>
-      </div></div>
-    </section>
-  </main>
-
-  <div class="toast" id="toastEl"></div>
-
-  <script>
-    const SHEET_URL = "https://script.google.com/macros/s/AKfycbxWRurRBFJCJPWBmmYwIvBO9JVyXfqAc3Jlb0PL5j3BvyKmJuoUxrjmipDMRGFLf7p6jA/exec";
-    let currentStatus = "";
-    let allEnquiries = [];
-    let toastTimer = null;
-
-    function esc(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-    function showToast(msg) {
-      const el = document.getElementById("toastEl");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
-    }
-    function formatDate(v) {
-      if (!v) return "";
-      try { const d = new Date(v); if (!isNaN(d)) return d.toLocaleString("en-IN"); } catch(e) {}
-      return String(v);
-    }
-
-    // Map Google Sheet row (headers) -> Admin format
-    function mapRow(row, idx) {
-      return {
-        id: idx + 1,
-        ref_code: row["Ref Code"] || row["Ref"] || ("RFQ-" + (idx + 1)),
-        created_at: formatDate(row["Timestamp"] || row["Date"] || ""),
-        full_name: row["Full Name"] || row["Name"] || "",
-        company: row["Company"] || "",
-        mobile: String(row["Mobile"] || row["Phone"] || ""),
-        email: row["Email"] || "",
-        product: row["Product"] || "",
-        density_grade: row["Density Grade"] || row["Density"] || "",
-        quantity: row["Quantity"] || "",
-        specifications: row["Specifications"] || row["Message"] || "",
-        source: row["Source"] || "contact_form",
-        status: (String(row["Status"] || "new").toLowerCase() || "new")
-      };
-    }
-
-    async function loadAll() {
-      const tbody = document.getElementById("rfqTbody");
-      try {
-        const res = await fetch(SHEET_URL);
-        if (!res.ok) throw new Error("fetch failed");
-        const data = await res.json();
-        const rows = data.enquiries || data.data || data || [];
-        // Skip empty rows
-        allEnquiries = rows.filter(r => r["Full Name"] || r["Ref Code"] || r["Mobile"] || r["Email"]).map(mapRow);
-        // Newest first
-        allEnquiries.reverse();
-
-        const total = allEnquiries.length;
-        const nNew = allEnquiries.filter(r => r.status === "new").length;
-        const nQuoted = allEnquiries.filter(r => r.status === "quoted").length;
-        const nClosed = allEnquiries.filter(r => r.status === "closed").length;
-        document.getElementById("stTotal").textContent = total;
-        document.getElementById("stNew").textContent = nNew;
-        document.getElementById("stQuoted").textContent = nQuoted;
-        document.getElementById("stClosed").textContent = nClosed;
-        document.getElementById("serverWarn").style.display = "none";
-        renderRfqs();
-      } catch (e) {
-        document.getElementById("serverWarn").style.display = "block";
-        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Unable to reach Google Sheet. Check Apps Script is Deployed as Anyone.</td></tr>';
-      }
-    }
-
-    function renderRfqs() {
-      const q = (document.getElementById("rfqSearch").value || "").trim().toLowerCase();
-      const tbody = document.getElementById("rfqTbody");
-      let list = allEnquiries;
-      if (currentStatus) list = list.filter(r => r.status === currentStatus);
-      if (q) list = list.filter(r => [r.ref_code, r.full_name, r.company, r.mobile, r.email, r.product].join(" ").toLowerCase().includes(q));
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No RFQ enquiries saved yet. Submit a quote on the main website to see it appear here instantly.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = list.map(r => {
-        const digits = (r.mobile || "").replace(/\D/g, "");
-        const replyText = `Hello ${r.full_name}, thank you for your enquiry (${r.ref_code}) for ${r.product} at Krishna Foams Pvt. Ltd (Rotopacs).`;
-        const waHref = digits ? `https://wa.me/${digits.length === 10 ? "91" + digits : digits}?text=${encodeURIComponent(replyText)}` : "";
-        const gmailHref = r.email ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(r.email)}&su=${encodeURIComponent("Re: " + r.ref_code + " - " + r.product)}&body=${encodeURIComponent(replyText)}` : "";
-        return `
-          <tr>
-            <td><div class="ref-code">${esc(r.ref_code)}</div><div style="font-size:0.76rem;color:var(--ink-muted)">${esc(r.created_at)}</div><span class="source-tag">${r.source === "product_instant" ? "Product Page" : "Contact RFQ"}</span></td>
-            <td><strong>${esc(r.full_name)}</strong>${r.company ? `<div style="font-size:0.8rem;color:var(--ink-muted)">${esc(r.company)}</div>` : ""}${r.mobile ? `<div style="font-size:0.8rem">${esc(r.mobile)}</div>` : ""}${r.email ? `<div style="font-size:0.78rem;color:var(--ink-muted)">${esc(r.email)}</div>` : ""}</td>
-            <td><strong>${esc(r.product)}</strong><div style="font-size:0.8rem;color:var(--ink-muted)">Qty: ${esc(r.quantity)}</div>${r.density_grade ? `<div style="font-size:0.76rem;color:var(--copper)">${esc(r.density_grade)}</div>` : ""}</td>
-            <td><div class="spec-preview">${esc(r.specifications || "—")}</div></td>
-            <td><span class="status-select status-${esc(r.status)}" style="padding:5px 8px;border-radius:6px;display:inline-block">${esc(r.status)}</span><div style="font-size:0.68rem;color:var(--ink-muted);margin-top:4px">Change in Sheet</div></td>
-            <td><div class="row-actions">${waHref ? `<a href="${waHref}" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>` : ""}${gmailHref ? `<a href="${gmailHref}" target="_blank" rel="noopener" class="btn btn-mail">Gmail</a>` : ""}</div></td>
-          </tr>`;
-      }).join("");
-    }
-
-    function loadProducts() {
-      const products = [
-        { sku: "RP-01", name: "EPE Foam Sheets", category: "EPE", short_desc: "Protective packaging foam sheets", in_stock: 1 },
-        { sku: "RP-02", name: "EPE Foam Rolls", category: "EPE", short_desc: "Continuous rolls for wrapping", in_stock: 1 },
-        { sku: "RP-03", name: "PU Foam Blocks", category: "PU", short_desc: "Polyurethane foam blocks", in_stock: 1 },
-        { sku: "RP-04", name: "XLPE Foam", category: "XLPE", short_desc: "Cross-linked polyethylene foam", in_stock: 1 },
-        { sku: "RP-05", name: "EVA Foam Sheets", category: "EVA", short_desc: "High density EVA sheets", in_stock: 1 },
-        { sku: "RP-06", name: "Foam Packaging Inserts", category: "Custom", short_desc: "Custom cut inserts", in_stock: 1 },
-        { sku: "RP-07", name: "Foam Corner Protectors", category: "Custom", short_desc: "Edge & corner protection", in_stock: 1 },
-        { sku: "RP-08", name: "Anti-Static Foam", category: "EPE", short_desc: "ESD safe foam for electronics", in_stock: 1 },
-        { sku: "RP-09", name: "Foam Tubes / Profiles", category: "Custom", short_desc: "Pipe insulation & profiles", in_stock: 1 },
-        { sku: "RP-10", name: "Laminated Foam", category: "Custom", short_desc: "Foam + film lamination", in_stock: 1 },
-        { sku: "RP-11", name: "Mattress / Cushion Foam", category: "PU", short_desc: "Comfort foam for furniture", in_stock: 1 }
-      ];
-      document.getElementById("prodTbody").innerHTML = products.map(p => `
-        <tr><td><span class="ref-code">${esc(p.sku)}</span></td><td><strong>${esc(p.name)}</strong></td><td style="text-transform:uppercase;font-family:var(--font-mono);font-size:0.76rem">${esc(p.category)}</td><td style="color:var(--ink-muted);font-size:0.82rem">${esc(p.short_desc)}</td><td><span class="btn btn-wa">In Stock</span></td></tr>
-      `).join("");
-    }
-
-    function exportCSV() {
-      if (!allEnquiries.length) { showToast("No data to export"); return; }
-      const headers = ["Ref Code","Date","Full Name","Company","Mobile","Email","Product","Density Grade","Quantity","Specifications","Source","Status"];
-      const rows = allEnquiries.map(r => [r.ref_code, r.created_at, r.full_name, r.company, r.mobile, r.email, r.product, r.density_grade, r.quantity, r.specifications, r.source, r.status]);
-      const csv = [headers, ...rows].map(row => row.map(v => `"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "krishna-foams-rfq.csv";
-      a.click();
-      showToast("CSV Downloaded");
-    }
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
-      });
-    });
-    document.getElementById("statusFilters").addEventListener("click", e => {
-      const pill = e.target.closest(".pill");
-      if (!pill) return;
-      document.querySelectorAll("#statusFilters .pill").forEach(p => p.classList.remove("active"));
-      pill.classList.add("active");
-      currentStatus = pill.dataset.status;
-      renderRfqs();
-    });
-    document.getElementById("rfqSearch").addEventListener("input", renderRfqs);
-    document.getElementById("refreshBtn").addEventListener("click", () => { loadAll(); showToast("Refreshed from Google Sheets"); });
-    document.getElementById("exportBtn").addEventListener("click", exportCSV);
-
-    loadAll();
-    loadProducts();
-  </script>
+<header>
+<div class="brand"><div class="mark">K</div><div><strong>Krishna Foams Pvt. Ltd (Rotopacs)</strong><span>GOOGLE SHEETS DATABASE & RFQ ADMIN DESK</span></div></div>
+<div class="top-actions">
+<button type="button" class="btn btn-copper" id="exportBtn">Export RFQs (CSV) ↓</button>
+<button type="button" class="btn btn-outline-light" id="refreshBtn">Refresh ↻</button>
+<a href="https://192221132.github.io/krishnanew/" class="btn btn-outline-light">← Back to Website</a>
+</div>
+</header>
+<main class="container">
+<div class="server-warn" id="serverWarn"><strong>Google Sheet not connected.</strong> Check Apps Script deployment is set to Anyone.</div>
+<div class="stats-grid">
+<div class="stat-card"><small>Total RFQs</small><strong id="stTotal">—</strong></div>
+<div class="stat-card"><small>New Enquiries</small><strong id="stNew" style="color:#B45309">—</strong></div>
+<div class="stat-card"><small>Quoted</small><strong id="stQuoted" style="color:#1D4ED8">—</strong></div>
+<div class="stat-card"><small>Closed / Won</small><strong id="stClosed" style="color:#15803D">—</strong></div>
+<div class="stat-card"><small>Catalog Products</small><strong id="stProds">11</strong></div>
+<div class="stat-card"><small>Source</small><strong style="font-size:1.2rem;margin-top:10px">Google Sheets ✅</strong></div>
+</div>
+<div class="tabs">
+<button type="button" class="tab-btn active" data-tab="rfq">RFQ Enquiries</button>
+<button type="button" class="tab-btn" data-tab="products">Products Table (11)</button>
+<button type="button" class="tab-btn" data-tab="estimates">Weight Calculator Logs</button>
+</div>
+<section class="panel active" id="panel-rfq">
+<div class="toolbar"><div class="filter-group" id="statusFilters"><button type="button" class="pill active" data-status="">All</button><button type="button" class="pill" data-status="new">New</button><button type="button" class="pill" data-status="quoted">Quoted</button><button type="button" class="pill" data-status="closed">Closed</button></div><input type="search" id="rfqSearch" class="search-input" placeholder="Search ref, name, company, product..."></div>
+<div class="table-card"><div class="table-scroll"><table><thead><tr><th>Ref / Date</th><th>Customer</th><th>Product & Qty</th><th>Specifications</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rfqTbody"><tr><td colspan="6" class="empty-state">Loading from Google Sheets...</td></tr></tbody></table></div></div>
+</section>
+<section class="panel" id="panel-products"><div class="table-card"><div class="table-scroll"><table><thead><tr><th>SKU</th><th>Product Name</th><th>Category</th><th>Summary</th><th>Availability</th></tr></thead><tbody id="prodTbody"><tr><td colspan="5" class="empty-state">Loading products...</td></tr></tbody></table></div></div></section>
+<section class="panel" id="panel-estimates"><div class="table-card"><div class="table-scroll"><table><thead><tr><th>Date</th><th>Dimensions (L × W × T)</th><th>Density</th><th>Batch Qty</th><th>Unit / Total Weight</th><th>Tier</th></tr></thead><tbody id="estTbody"><tr><td colspan="6" class="empty-state">Loading...</td></tr></tbody></table></div></div></section>
+</main>
+<div class="toast" id="toastEl"></div>
+<script>
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxWRurRBFJCJPWBmmYwIvBO9JVyXfqAc3Jlb0PL5j3BvyKmJuoUxrjmipDMRGFLf7p6jA/exec";
+let currentStatus = "";
+let allEnquiries = [];
+let toastTimer = null;
+function esc(str){return String(str||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function showToast(msg){const el=document.getElementById("toastEl");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2400)}
+function formatDate(v){if(!v) return "";try{const d=new Date(v);if(!isNaN(d)) return d.toLocaleString("en-IN")}catch(e){}return String(v)}
+function mapRow(row,idx){
+  const get=(...keys)=>{for(let k of keys){if(row[k]!==undefined && row[k]!=="") return row[k]}return ""};
+  return {id:idx+1,ref_code:get("Ref Code","ref_code","Ref")||("RFQ-"+(idx+1)),created_at:formatDate(get("Timestamp","timestamp","Date","date")),full_name:get("Full Name","full_name","Name","name"),company:get("Company","company"),mobile:String(get("Mobile","mobile","Phone","phone")||""),email:get("Email","email"),product:get("Product","product"),density_grade:get("Density Grade","density_grade","Density","grade"),quantity:get("Quantity","quantity"),specifications:get("Specifications","specifications","Message","message"),source:get("Source","source")||"contact_form",status:String(get("Status","status")||"new").toLowerCase()||"new",raw:row};
+}
+async function loadAll(){
+  const tbody=document.getElementById("rfqTbody");
+  try{
+    const res=await fetch(SHEET_URL);
+    if(!res.ok) throw new Error("fetch failed");
+    const data=await res.json();
+    const rows=data.enquiries||data.data||data||[];
+    allEnquiries=rows.filter(r=>r["Full Name"]||r["full_name"]||r["Ref Code"]||r["ref_code"]||r["Mobile"]||r["mobile"]||r["Email"]||r["email"]).map(mapRow);
+    allEnquiries.reverse();
+    const total=allEnquiries.length;
+    const nNew=allEnquiries.filter(r=>r.status==="new").length;
+    const nQuoted=allEnquiries.filter(r=>r.status==="quoted").length;
+    const nClosed=allEnquiries.filter(r=>r.status==="closed").length;
+    document.getElementById("stTotal").textContent=total;
+    document.getElementById("stNew").textContent=nNew;
+    document.getElementById("stQuoted").textContent=nQuoted;
+    document.getElementById("stClosed").textContent=nClosed;
+    document.getElementById("serverWarn").style.display="none";
+    renderRfqs(); renderEstimates();
+  }catch(e){
+    document.getElementById("serverWarn").style.display="block";
+    tbody.innerHTML='<tr><td colspan="6" class="empty-state">Unable to reach Google Sheet. Check Apps Script is Deployed as Anyone + New Version.</td></tr>';
+  }
+}
+function renderRfqs(){
+  const q=(document.getElementById("rfqSearch").value||"").trim().toLowerCase();
+  const tbody=document.getElementById("rfqTbody");
+  let list=allEnquiries.filter(r=>r.source!=="calculator");
+  if(currentStatus) list=list.filter(r=>r.status===currentStatus);
+  if(q) list=list.filter(r=>[r.ref_code,r.full_name,r.company,r.mobile,r.email,r.product].join(" ").toLowerCase().includes(q));
+  if(!list.length){tbody.innerHTML='<tr><td colspan="6" class="empty-state">No RFQ enquiries saved yet. Submit a quote on main website to see it appear here.</td></tr>';return;}
+  tbody.innerHTML=list.map(r=>{
+    const digits=(r.mobile||"").replace(/\D/g,"");
+    const replyText=`Hello ${r.full_name}, thank you for your enquiry (${r.ref_code}) for ${r.product} at Krishna Foams Pvt. Ltd (Rotopacs).`;
+    const waHref=digits?`https://wa.me/${digits.length===10?"91"+digits:digits}?text=${encodeURIComponent(replyText)}`:"";
+    const gmailHref=r.email?`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(r.email)}&su=${encodeURIComponent("Re: "+r.ref_code+" - "+r.product)}&body=${encodeURIComponent(replyText)}`:"";
+    return `<tr><td><div class="ref-code">${esc(r.ref_code)}</div><div style="font-size:.76rem;color:var(--ink-muted)">${esc(r.created_at)}</div><span class="source-tag">${r.source==="product_instant"?"Product Page":"Contact RFQ"}</span></td><td><strong>${esc(r.full_name)}</strong>${r.company?`<div style="font-size:.8rem;color:var(--ink-muted)">${esc(r.company)}</div>`:""}${r.mobile?`<div style="font-size:.8rem">${esc(r.mobile)}</div>`:""}${r.email?`<div style="font-size:.78rem;color:var(--ink-muted)">${esc(r.email)}</div>`:""}</td><td><strong>${esc(r.product)}</strong><div style="font-size:.8rem;color:var(--ink-muted)">Qty: ${esc(r.quantity)}</div>${r.density_grade?`<div style="font-size:.76rem;color:var(--copper)">${esc(r.density_grade)}</div>`:""}</td><td><div class="spec-preview">${esc(r.specifications||"—")}</div></td><td><span style="padding:5px 8px;border-radius:6px;display:inline-block" class="status-${esc(r.status)}">${esc(r.status)}</span><div style="font-size:.68rem;color:var(--ink-muted);margin-top:4px">Change in Sheet</div></td><td><div class="row-actions">${waHref?`<a href="${waHref}" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>`:""}${gmailHref?`<a href="${gmailHref}" target="_blank" rel="noopener" class="btn btn-mail">Gmail</a>`:""}</div></td></tr>`;
+  }).join("");
+}
+function renderEstimates(){
+  const tbody=document.getElementById("estTbody");
+  const calcs=allEnquiries.filter(r=>r.source==="calculator");
+  if(!calcs.length){tbody.innerHTML='<tr><td colspan="6" class="empty-state">No calculator logs yet. Use Weight Specifier on website.</td></tr>';return;}
+  tbody.innerHTML=calcs.map(r=>{
+    let msg=r.specifications||"";
+    let dims="-",dens="-",qty=r.quantity||"-",wt="-",tier="-";
+    try{const j=JSON.parse(msg);if(j.length_mm) dims=`${j.length_mm} × ${j.width_mm} × ${j.thickness_mm} mm`;if(j.density_kg_m3) dens=j.density_kg_m3+" kg/m³";if(j.quantity) qty=j.quantity+" pcs";if(j.unit_weight_kg!==undefined) wt=`${j.unit_weight_kg} kg / ${j.total_weight_kg} kg`;if(j.density_tier) tier=j.density_tier;}catch(e){dims=msg}
+    return `<tr><td style="font-size:.78rem">${esc(r.created_at)}</td><td><strong>${esc(dims)}</strong></td><td>${esc(dens)}</td><td>${esc(qty)}</td><td>${esc(wt)}</td><td>${esc(tier)}</td></tr>`;
+  }).join("");
+}
+function loadProducts(){
+  const products=[{sku:"KF-01",name:"Foam Sheets",category:"EPE",short_desc:"Protective packaging foam sheets"},{sku:"KF-02",name:"Foam Planks",category:"EPE",short_desc:"Heavy-duty laminated blocks"},{sku:"KF-03",name:"Foam Rolls",category:"EPE",short_desc:"Continuous rolls for wrapping"},{sku:"KF-04",name:"Foam Rods",category:"EPE",short_desc:"Extruded cylindrical rods"},{sku:"KF-05",name:"Foam Tubes",category:"EPE",short_desc:"Hollow sleeves for pipes"},{sku:"KF-06",name:"Foam Profiles",category:"EPE",short_desc:"U, L & corner geometries"},{sku:"KF-07",name:"Foam Pouches",category:"EPE",short_desc:"Ready-to-ship sleeves"},{sku:"KF-08",name:"Air Bubble Roll",category:"Bubble",short_desc:"Air-tight bubble wrap"},{sku:"KF-09",name:"Air Bubble Pouches",category:"Bubble",short_desc:"Pre-cut self-seal pouches"},{sku:"KF-10",name:"Foam Fitments",category:"Fabrication",short_desc:"Precision-cut cavities"},{sku:"KF-11",name:"Foam Fabrication",category:"Fabrication",short_desc:"CNC routing & die-cutting"}];
+  document.getElementById("prodTbody").innerHTML=products.map(p=>`<tr><td><span class="ref-code">${esc(p.sku)}</span></td><td><strong>${esc(p.name)}</strong></td><td style="text-transform:uppercase;font-family:var(--font-mono);font-size:.76rem">${esc(p.category)}</td><td style="color:var(--ink-muted);font-size:.82rem">${esc(p.short_desc)}</td><td><span class="btn btn-wa">In Stock</span></td></tr>`).join("");
+}
+function exportCSV(){
+  if(!allEnquiries.length){showToast("No data to export");return;}
+  const headers=["Ref Code","Date","Full Name","Company","Mobile","Email","Product","Density Grade","Quantity","Specifications","Source","Status"];
+  const rows=allEnquiries.map(r=>[r.ref_code,r.created_at,r.full_name,r.company,r.mobile,r.email,r.product,r.density_grade,r.quantity,r.specifications,r.source,r.status]);
+  const csv=[headers,...rows].map(row=>row.map(v=>`"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob=new Blob([csv],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="krishna-foams-rfq.csv";a.click();showToast("CSV Downloaded");
+}
+document.querySelectorAll(".tab-btn").forEach(btn=>{btn.addEventListener("click",()=>{document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));btn.classList.add("active");document.getElementById("panel-"+btn.dataset.tab).classList.add("active");})});
+document.getElementById("statusFilters").addEventListener("click",e=>{const pill=e.target.closest(".pill");if(!pill) return;document.querySelectorAll("#statusFilters .pill").forEach(p=>p.classList.remove("active"));pill.classList.add("active");currentStatus=pill.dataset.status;renderRfqs();});
+document.getElementById("rfqSearch").addEventListener("input",renderRfqs);
+document.getElementById("refreshBtn").addEventListener("click",()=>{loadAll();showToast("Refreshed from Google Sheets");});
+document.getElementById("exportBtn").addEventListener("click",exportCSV);
+loadAll(); loadProducts();
+</script>
 </body>
 </html>
